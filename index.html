@@ -76,17 +76,17 @@
 
       <!-- Bottom Row: 4 Clean Navigation Tabs -->
       <nav id="mainTabBar" class="grid grid-cols-4 gap-1 pb-2" aria-label="메인 메뉴">
-        <button type="button" data-tab="recipes" class="main-tab py-2 px-1 rounded-xl text-xs font-extrabold transition-all bg-[#2A1E17] text-white shadow-xs">
+        <button type="button" data-tab="recipes" class="main-tab py-2 px-1 rounded-xl text-[11px] sm:text-xs font-extrabold transition-all bg-[#2A1E17] text-white shadow-xs">
           레시피
         </button>
-        <button type="button" data-tab="gear" class="main-tab py-2 px-1 rounded-xl text-xs font-bold transition-all bg-white text-[#6F5B4B] border border-[#E6DACB] hover:bg-[#F3ECE2]">
+        <button type="button" data-tab="curation" class="main-tab py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold transition-all bg-white text-[#6F5B4B] border border-[#E6DACB] hover:bg-[#F3ECE2]">
+          큐레이션
+        </button>
+        <button type="button" data-tab="roasteries" class="main-tab py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold transition-all bg-white text-[#6F5B4B] border border-[#E6DACB] hover:bg-[#F3ECE2]">
+          원두가게(카페)
+        </button>
+        <button type="button" data-tab="gear" class="main-tab py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold transition-all bg-white text-[#6F5B4B] border border-[#E6DACB] hover:bg-[#F3ECE2]">
           장비 추천
-        </button>
-        <button type="button" data-tab="roasteries" class="main-tab py-2 px-1 rounded-xl text-xs font-bold transition-all bg-white text-[#6F5B4B] border border-[#E6DACB] hover:bg-[#F3ECE2]">
-          로스터리
-        </button>
-        <button type="button" data-tab="etc" class="main-tab py-2 px-1 rounded-xl text-xs font-bold transition-all bg-white text-[#6F5B4B] border border-[#E6DACB] hover:bg-[#F3ECE2]">
-          기타
         </button>
       </nav>
     </div>
@@ -102,7 +102,7 @@
             <span class="w-6 h-6 rounded-lg bg-[#FDECE4] text-[#B84A1E] flex items-center justify-center shrink-0">
               <i data-lucide="wrench" class="w-3.5 h-3.5"></i>
             </span>
-            <span class="text-xs sm:text-sm font-extrabold text-[#2A1E17] truncate">우리 탕비실 장비 사용 3가지 팁 (1바퀴≈8g · 서버 눈금)</span>
+            <span class="text-xs sm:text-sm font-extrabold text-[#2A1E17] truncate">우리 탕비실 장비 사용 3가지 팁 (500원 크기 1바퀴≈8g · 서버 눈금)</span>
           </div>
           <span id="gearGuideChevron" class="text-[#7C6859] shrink-0 transition-transform" style="transform: rotate(180deg);">
             <i data-lucide="chevron-up" class="w-4 h-4"></i>
@@ -115,7 +115,7 @@
               물 끓이기 &amp; 주전자 (1바퀴 ≈ 8g)
             </div>
             <p class="text-[#5C4738] leading-relaxed">
-              물 끓여서 <strong>주둥이 가느다란 주전자에 옮겨 담고 30초~1분만 식히면</strong> 끝! 천천히 빙글 <strong>1바퀴 돌릴 때 약 8g</strong> 부어진다고 생각하세요.
+              물 끓여서 <strong>주둥이 가느다란 주전자에 옮겨 담고 30초~1분만 식히면</strong> 끝! <strong>500원 동전 크기</strong>로 천천히 빙글 <strong>1바퀴 돌릴 때 약 8g</strong> 부어진다고 생각하세요.
             </p>
           </div>
           <div class="p-3 rounded-xl bg-[#FAF7F2] border border-[#EFE8DD]">
@@ -193,7 +193,7 @@
         </div>
         <div id="modeNotice" class="text-[11px] text-[#7C6859] flex items-center gap-1">
           <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#C0743B]"></i>
-          <span>현재 보기: <strong class="text-[#2A1E17]">바퀴 수(1바퀴≈8g) · 서버 눈금</strong></span>
+          <span>현재 보기: <strong class="text-[#2A1E17]">500원 크기 1바퀴≈8g · 서버 눈금</strong></span>
         </div>
       </section>
 
@@ -245,6 +245,23 @@
           </table>
         </div>
       </section>
+
+      <!-- 출장 산지별 원두 특징 도감 (참고용) -->
+      <section id="originSection" class="bg-white rounded-2xl border border-[#EAE2D7] p-4 sm:p-5">
+        <div class="mb-3">
+          <h2 class="text-base font-extrabold text-[#2A1E17] flex items-center gap-2">
+            <i data-lucide="globe-2" class="w-5 h-5 text-[#C0743B]"></i>
+            출장 산지별 원두 특징 도감 (가벼운 참고용)
+          </h2>
+          <p class="text-xs text-[#7C6859] mt-1 leading-relaxed">
+            출장 다녀온 동료가 원두를 사 왔을 때 참고해 보세요!
+            <span class="block text-[11px] text-[#9A4E1C] mt-0.5">※ 최근에는 가공 방식(워시드·내추럴·무산소 발효 등)이 매우 다양해져, 산지별 전통 특징은 가벼운 재미·참고용으로만 봐주세요.</span>
+          </p>
+        </div>
+
+        <div id="originChips" class="flex flex-wrap gap-1.5 mb-3"></div>
+        <div id="originDetailBox" class="p-4 rounded-xl bg-[#FAF7F2] border border-[#EAE2D7] text-xs leading-relaxed"></div>
+      </section>
     </div>
 
     <!-- ==================== TAB 2: 장비 추천 ==================== -->
@@ -267,7 +284,7 @@
         <div>
           <h2 class="text-base sm:text-lg font-extrabold text-[#2A1E17] flex items-center gap-2">
             <i data-lucide="store" class="w-5 h-5 text-[#C0743B]"></i>
-            믿고 주문하는 추천 로스터리 (<span id="roasteryTotalCount">18</span>곳)
+            믿고 들르는 원두가게(카페) (<span id="roasteryTotalCount">20</span>곳)
           </h2>
           <p class="text-xs text-[#7C6859] mt-0.5">국내 스페셜티 팬들이 즐겨 찾는 검증된 로스터리 리스트예요.</p>
         </div>
@@ -278,23 +295,61 @@
           </div>
           <button id="openSuggestModalBtn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#C0743B] hover:bg-[#A65F2A] text-white text-xs font-bold shrink-0 transition-colors shadow-xs">
             <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
-            <span>로스터리 제보하기</span>
+            <span>원두가게 제보하기</span>
           </button>
         </div>
       </div>
 
       <div id="roasteryFilterBar" class="flex flex-wrap gap-1.5">
         <button type="button" data-r-filter="all" class="r-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-[#2A1E17] text-white">전체</button>
+        <button type="button" data-r-filter="medium-dark" class="r-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-[#5C4738] border border-[#E2D6C6]">고소·중강배전</button>
+        <button type="button" data-r-filter="classic" class="r-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-[#5C4738] border border-[#E2D6C6]">인기·대표</button>
         <button type="button" data-r-filter="unspecialty" class="r-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-[#5C4738] border border-[#E2D6C6]">언스페셜티 입점</button>
-        <button type="button" data-r-filter="classic" class="r-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-[#5C4738] border border-[#E2D6C6]">인기·대표 로스터리</button>
         <button type="button" data-r-filter="smartstore" class="r-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-[#5C4738] border border-[#E2D6C6]">가성비·데일리</button>
       </div>
 
       <div id="roasteryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </div>
 
-    <!-- ==================== TAB 4: 기타 (유튜버 + 출장 산지 도감) ==================== -->
-    <div id="tab-etc" class="tab-panel hidden space-y-6">
+    <!-- ==================== TAB 4: 큐레이션 ==================== -->
+    <div id="tab-curation" class="tab-panel hidden space-y-6">
+      <!-- 커피에 대한 흔한 오해 6가지 (3-4-1-5-2 순서) -->
+      <section class="bg-white rounded-2xl border border-[#EAE2D7] p-4 sm:p-5">
+        <div class="mb-3.5">
+          <h2 class="text-base sm:text-lg font-extrabold text-[#2A1E17] flex items-center gap-2">
+            <i data-lucide="lightbulb" class="w-5 h-5 text-[#C0743B]"></i>
+            커피에 대한 흔한 오해 6가지
+          </h2>
+          <p class="text-xs text-[#7C6859] mt-0.5">알고 마시면 탕비실 커피가 훨씬 맛있어지는 실전 포인트예요.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="p-3.5 rounded-xl bg-[#FAF7F2] border border-[#EAE2D7]">
+            <div class="font-extrabold text-[#2A1E17] mb-1">1. 물은 무조건 100℃ 팔팔 끓여서 부어야 한다?</div>
+            <p class="text-[#5C4738] leading-relaxed">아니요! <strong>끓인 뒤 주전자에 옮겨 30초~1분만 식혀서(90~93℃)</strong> 부어보세요. 너무 뜨거운 물은 쓴맛과 탄맛까지 과하게 뽑아내서 텁텁해지기 쉬워요.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#FDF8F1] border border-[#EEDCC8]">
+            <div class="font-extrabold text-[#9A4E1C] mb-1">2. 곱게 갈고 오래 우리면 진하고 맛있어진다?</div>
+            <p class="text-[#4A372B] leading-relaxed">아니요, 오히려 쓰고 떫어져요! <strong>중간~굵은 소금 굵기로 갈아 2분 30초 이하로 끝내고, 마지막 물 타기 양을 줄여야</strong> 깔끔하게 진해집니다. 너무 곱게 갈아 물이 오래 닿으면 좋은 향과 단맛은 이미 다 빠지고 잡미만 나오기 때문이에요.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#FDF8F1] border border-[#EEDCC8]">
+            <div class="font-extrabold text-[#9A4E1C] mb-1">3. 갓 볶은 원두일수록 무조건 맛있다?</div>
+            <p class="text-[#4A372B] leading-relaxed">아니요! <strong>로스팅 후 5~14일 정도 지난 원두</strong>가 가장 맛있어요. 갓 볶은 원두(1~3일 이내)는 탄산가스가 너무 많아 물이 겉돌고 떫거나 밋밋한 맛이 나기 때문이에요.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#FAF7F2] border border-[#EAE2D7]">
+            <div class="font-extrabold text-[#2A1E17] mb-1">4. 미리 갈아둔 분쇄 원두도 맛은 똑같다?</div>
+            <p class="text-[#5C4738] leading-relaxed">아니요! <strong>구입할 때도 웬만하면 갈지 않은 통원두(홀빈)로 사서 마시기 직전에 가는 게</strong> 훨씬 맛있어요. 원두는 분쇄하는 순간부터 산소와 닿아 향미가 빠르게 날아가기 때문이에요.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#FAF7F2] border border-[#EAE2D7]">
+            <div class="font-extrabold text-[#2A1E17] mb-1">5. 산미 있는 커피 = 상하거나 시큼한 커피다?</div>
+            <p class="text-[#5C4738] leading-relaxed">아니요! 잘 볶인 스페셜티 원두의 산미는 <strong>오렌지·베리 같은 상큼한 과일 단맛</strong>이에요. 불쾌한 신맛은 저가·불량 원두의 떫은맛이고, 좋은 산미는 식을수록 달콤하게 느껴집니다.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#FDF8F1] border border-[#EEDCC8]">
+            <div class="font-extrabold text-[#9A4E1C] mb-1">6. 물은 아무거나 써도 커피 맛은 똑같다?</div>
+            <p class="text-[#4A372B] leading-relaxed">아니요! 커피의 98%는 물이라 <strong>물만 바꿔도 맛이 확 달라져요.</strong> 집에서 제일 무난하게 <strong>단맛과 밸런스</strong>를 살리고 싶다면 <strong>평창수나 백산수 같은 생수</strong>로 내려보세요. 물속 미네랄(칼슘·마그네슘) 양이 적당해야 원두 본연의 단맛과 향미가 가장 잘 살아나기 때문이에요.</p>
+          </div>
+        </div>
+      </section>
+
       <!-- 추천 커피 유튜버 -->
       <section class="bg-white rounded-2xl border border-[#EAE2D7] p-4 sm:p-5">
         <div class="mb-4">
@@ -307,27 +362,45 @@
         <div id="youtuberGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
       </section>
 
-      <!-- 출장 산지 원두 도감 (참고용) -->
+      <!-- 만든 사람 (Angozo) 카드 -->
       <section class="bg-white rounded-2xl border border-[#EAE2D7] p-4 sm:p-5">
-        <div class="mb-3">
-          <h2 class="text-base font-extrabold text-[#2A1E17] flex items-center gap-2">
-            <i data-lucide="globe-2" class="w-5 h-5 text-[#C0743B]"></i>
-            출장 산지별 원두 특징 도감 (가벼운 참고용)
-          </h2>
-          <p class="text-xs text-[#7C6859] mt-1 leading-relaxed">
-            출장 다녀온 동료가 원두를 사 왔을 때 참고해 보세요!
-            <span class="block text-[11px] text-[#9A4E1C] mt-0.5">※ 최근에는 가공 방식(워시드·내추럴·무산소 발효 등)이 매우 다양해져, 산지별 전통 특징은 가벼운 재미·참고용으로만 봐주세요.</span>
-          </p>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1.5">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#2A1E17] text-[#F5D0A9]">만든 사람</span>
+              <h2 class="text-sm sm:text-base font-extrabold text-[#2A1E17]">Angozo</h2>
+            </div>
+            <p class="text-xs text-[#5C4738] leading-relaxed">
+              저도 아직 잘 몰라서 하나씩 배우면서 만들어 봤어요 ㅎㅎ
+              맛있는 커피나 원두 있으면 언제든 같이 나눠 마셔요! 내리는 법이 헷갈리면 편하게 찾아오세요 ☕
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <a href="https://forms.gle/N9Lzxdt8GcGBNbRf9" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#C0743B] hover:bg-[#A65F2A] text-white text-xs font-bold transition-colors shadow-2xs">
+              <i data-lucide="message-square-plus" class="w-3.5 h-3.5"></i>
+              <span>개선·추가 제안하기</span>
+            </a>
+            <a href="https://www.instagram.com/zzoooong" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#FAF7F2] hover:bg-[#F3ECE2] border border-[#E2D6C6] text-xs font-bold text-[#4A372B] transition-colors">
+              <i data-lucide="instagram" class="w-3.5 h-3.5 text-[#C0743B]"></i>
+              <span>@zzoooong</span>
+            </a>
+          </div>
         </div>
-
-        <div id="originChips" class="flex flex-wrap gap-1.5 mb-3"></div>
-        <div id="originDetailBox" class="p-4 rounded-xl bg-[#FAF7F2] border border-[#EAE2D7] text-xs leading-relaxed"></div>
       </section>
     </div>
   </main>
 
-  <footer class="mt-8 border-t border-[#EAE2D7] bg-[#F5EFE6]/60 py-5 px-4 text-center text-xs text-[#7C6859]">
+  <footer class="mt-8 border-t border-[#EAE2D7] bg-[#F5EFE6]/60 py-5 px-4 text-center text-xs text-[#7C6859] space-y-2">
     <p>KCOC 탕비실 커피북 · 썸네일을 누르면 원본 유튜브 영상을 바로 볼 수 있습니다.</p>
+    <div class="flex flex-wrap items-center justify-center gap-2">
+      <button id="creatorCreditBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 hover:bg-white border border-[#E2D6C6] text-[11px] font-bold text-[#5C4738] transition-colors shadow-2xs">
+        <span>Made with ☕ by Angozo</span>
+      </button>
+      <a href="https://forms.gle/N9Lzxdt8GcGBNbRf9" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#C0743B] hover:bg-[#A65F2A] text-white text-[11px] font-bold transition-colors shadow-2xs">
+        <i data-lucide="message-square-plus" class="w-3 h-3"></i>
+        <span>개선·추가 제안하기</span>
+      </a>
+    </div>
   </footer>
 
   <!-- YouTube Video Modal -->
@@ -421,8 +494,12 @@
       </div>
       <form id="suggestForm" class="p-5 space-y-3.5 text-xs">
         <div>
+          <label for="sugReporter" class="block font-bold text-[#2A1E17] mb-1">제보자명 *</label>
+          <input id="sugReporter" type="text" required placeholder="이름 또는 닉네임 (예: Angozo)" class="w-full px-3 py-2 rounded-xl border border-[#E2D6C6] bg-[#FAF7F2] focus:outline-none focus:ring-2 focus:ring-[#C0743B]/30" />
+        </div>
+        <div>
           <label for="sugName" class="block font-bold text-[#2A1E17] mb-1">로스터리 이름 *</label>
-          <input id="sugName" type="text" required placeholder="예: 프릳츠 커피 컴퍼니" class="w-full px-3 py-2 rounded-xl border border-[#E2D6C6] bg-[#FAF7F2] focus:outline-none focus:ring-2 focus:ring-[#C0743B]/30" />
+          <input id="sugName" type="text" required placeholder="예: 테라로사" class="w-full px-3 py-2 rounded-xl border border-[#E2D6C6] bg-[#FAF7F2] focus:outline-none focus:ring-2 focus:ring-[#C0743B]/30" />
         </div>
         <div>
           <label for="sugTag" class="block font-bold text-[#2A1E17] mb-1">추천 스타일 / 태그</label>
@@ -477,9 +554,9 @@
         totalSeconds: 160,
         totalTimeLabel: '2분 40초',
         steps: [
-          { sec: 0, label: '뜸들이기', easy: '천천히 5바퀴 (원두 푹 적시기)', gram: '+40g (누적 40g)', note: '1분 기다리기' },
-          { sec: 60, label: '1차 붓기', easy: '천천히 10바퀴', gram: '+80g (누적 120g)', note: '1분 기다리기' },
-          { sec: 120, label: '2차 붓기', easy: '천천히 5바퀴', gram: '+40g (누적 160g)', note: '2분 40초에 드리퍼 빼기' },
+          { sec: 0, label: '뜸들이기', easy: '천천히 5바퀴 (원두 푹 적시기)', gram: '+40g (누적 40g)', note: '1분 기다리기', easyNote: '물 다 빠진 뒤 잠깐 숨 고르기 (약 1분)' },
+          { sec: 60, label: '1차 붓기', easy: '천천히 10바퀴', gram: '+80g (누적 120g)', note: '1분 기다리기', easyNote: '물 다 빠질 때까지 여유 있게 기다리기' },
+          { sec: 120, label: '2차 붓기', easy: '천천히 5바퀴', gram: '+40g (누적 160g)', note: '2분 40초에 드리퍼 빼기', easyNote: '물이 거의 다 빠지면 드리퍼 빼기' },
           { sec: 160, label: '물 타서 완성', easy: '서버 눈금 250선까지 물 붓기 (+130그람)', gram: '물 120~140g 희석', note: '커피포트 물로 눈금 맞추면 끝!' }
         ],
         bestFor: {
@@ -510,9 +587,9 @@
         totalSeconds: 160,
         totalTimeLabel: '2분 40초',
         steps: [
-          { sec: 0, label: '뜸들이기', easy: '천천히 7~8바퀴 (원두 푹 적시기)', gram: '+60g (누적 60g)', note: '1분 기다리기' },
-          { sec: 60, label: '1차 붓기', easy: '천천히 15바퀴 (5바퀴씩 3번)', gram: '+120g (누적 180g)', note: '1분 기다리기' },
-          { sec: 120, label: '2차 붓기', easy: '천천히 11바퀴', gram: '+90g (누적 270g)', note: '2분 40초에 드리퍼 빼기' },
+          { sec: 0, label: '뜸들이기', easy: '천천히 7~8바퀴 (원두 푹 적시기)', gram: '+60g (누적 60g)', note: '1분 기다리기', easyNote: '물 다 빠진 뒤 잠깐 숨 고르기 (약 1분)' },
+          { sec: 60, label: '1차 붓기', easy: '천천히 15바퀴 (5바퀴씩 3번)', gram: '+120g (누적 180g)', note: '1분 기다리기', easyNote: '물 다 빠질 때까지 여유 있게 기다리기' },
+          { sec: 120, label: '2차 붓기', easy: '천천히 11바퀴', gram: '+90g (누적 270g)', note: '2분 40초에 드리퍼 빼기', easyNote: '물이 거의 다 빠지면 드리퍼 빼기' },
           { sec: 160, label: '물 타서 2잔 나누기', easy: '서버 눈금 420선까지 물 붓기 (+210그람)', gram: '물 210g 희석', note: '커피포트 물로 맞춘 뒤 2잔 나누기!' }
         ],
         bestFor: {
@@ -543,9 +620,9 @@
         totalSeconds: 150,
         totalTimeLabel: '약 2분 30초',
         steps: [
-          { sec: 0, label: '뜸들이기', easy: '천천히 5바퀴 (원두 적시기)', gram: '+40g (누적 40g)', note: '30초 기다리기' },
-          { sec: 30, label: '1차 붓기', easy: '천천히 7~8바퀴', gram: '+60g (누적 100g)', note: '30초 뒤 다음 붓기' },
-          { sec: 60, label: '2차 붓기', easy: '천천히 7~8바퀴', gram: '+60g (누적 160g)', note: '30초 뒤 다음 붓기' },
+          { sec: 0, label: '뜸들이기', easy: '천천히 5바퀴 (원두 적시기)', gram: '+40g (누적 40g)', note: '30초 기다리기', easyNote: '물 빠지면 잠깐 쉬고 다음 물' },
+          { sec: 30, label: '1차 붓기', easy: '천천히 7~8바퀴', gram: '+60g (누적 100g)', note: '30초 뒤 다음 붓기', easyNote: '물 다 빠지면 바로 다음 물' },
+          { sec: 60, label: '2차 붓기', easy: '천천히 7~8바퀴', gram: '+60g (누적 160g)', note: '30초 뒤 다음 붓기', easyNote: '물 다 빠지면 바로 다음 물' },
           { sec: 90, label: '3차 붓기', easy: '천천히 7~8바퀴 (가운데로)', gram: '+60g (누적 220g)', note: '물 다 빠지면 종료' },
           { sec: 150, label: '물 타서 완성', easy: '서버 눈금 270선까지 물 붓기 (+90그람)', gram: '물 80~100g 희석', note: '커피포트 물로 눈금 맞추면 끝!' }
         ],
@@ -761,24 +838,26 @@
     ];
 
     const ROASTERIES = [
-      { name: '언스페셜티 몰', cat: 'unspecialty', tag: '스페셜티 플랫폼 · 월픽', desc: '매달 검증된 국내·글로벌 로스터리 월픽과 다양한 원두를 한 번에 만나는 플랫폼.', url: 'https://unspecialty.com/' },
-      { name: '로스터릭', cat: 'smartstore', tag: '가성비 · 균형감', desc: '부담 없는 가격대의 중~중약배전 원두와 500g 데일리 라인업이 인기인 실속 로스터리.', url: 'https://smartstore.naver.com/rick' },
-      { name: '루비아커피', cat: 'smartstore', tag: '고소 · 중강배전', desc: '산미 부담 없는 고소하고 묵직한 중강~강배전 원두를 찾는 분들에게 강력 추천.', url: 'https://smartstore.naver.com/rubiacoffee' },
-      { name: '58미리커피로스터스', cat: 'smartstore', tag: '스페셜티 · 온라인 인기', desc: '홈카페 유저들 사이에서 꾸준히 입소문 난 깔끔한 스페셜티 원두 로스터리.', url: 'https://smartstore.naver.com/58coffee' },
-      { name: '모모스커피', cat: 'classic', tag: '부산 대표 · 월드 베스트', desc: '월드 바리스타 챔피언 배출 및 월드 베스트 100 커피숍 선정! 믿고 마시는 국내 대표 로스터리.', url: 'https://momos.co.kr/' },
-      { name: '빈브라더스', cat: 'classic', tag: '서울 대표 · 깔끔함', desc: '고소한 블렌드부터 화사한 싱글오리진까지 선택지가 깔끔한 대표 로스터리.', url: 'https://www.beanbrothers.co.kr/' },
-      { name: '로우키', cat: 'classic', tag: '서울 대표 · 스페셜티', desc: '깔끔하고 개성 있는 싱글오리진과 탄탄한 블렌드로 사랑받는 스페셜티 로스터리.', url: 'https://lowkeycoffee.com/' },
-      { name: '아이덴티티커피랩', cat: 'classic', tag: '연남·연희 · 언스페셜티', desc: '언스페셜티에서도 자주 소개되는 스페셜티 로스터리! 섬세하고 깔끔한 추출 퀄리티로 인기.', url: 'https://www.identity-coffeelab.co.kr/BRAND' },
-      { name: '센터커피', cat: 'classic', tag: '서울숲 · 하이엔드', desc: '화사한 약배전 싱글오리진과 게이샤 등 하이엔드 스페셜티 원두로 유명한 로스터리.', url: 'https://www.centercoffee.co.kr/' },
-      { name: '나무사이로', cat: 'classic', tag: '1세대 스페셜티 · 명가', desc: '국내 스페셜티 커피의 산실! 깊은 밸런스와 안정적인 로스팅으로 호불호 없이 사랑받는 곳.', url: 'https://namusairo.com/' },
-      { name: '먼스커피', cat: 'classic', tag: '부산 · 챔피언 로스터리', desc: '국내 대회 우승 바리스타가 이끄는 감각적인 스페셜티 로스터리.', url: 'https://brand.naver.com/monthcoffee' },
-      { name: '헤베커피', cat: 'classic', tag: '서울 · 데일리 & 디카페인', desc: '아시아·태평양 100대 카페 선정. 일상적인 홈브루용 블렌드와 디카페인 라인업이 탄탄해요.', url: 'https://brand.naver.com/hebecoffee' },
-      { name: '포멜로빈', cat: 'classic', tag: '서울 · 컨템포러리', desc: '현대적인 스페셜티 캐릭터에 한국적인 미감을 조화롭게 담아내는 서울 로스터리.', url: 'https://pomellowbean.com/' },
-      { name: '클라리멘토', cat: 'unspecialty', tag: '언스페셜티 월픽', desc: '코지·주시·블룸·이그조틱 4가지 톤으로 취향에 맞춰 고르기 좋은 스페셜티 로스터리.', url: 'https://unspecialty.com/' },
-      { name: '커피화 로스터스', cat: 'unspecialty', tag: '언스페셜티 · 디카페인 맛집', desc: '고요 블렌드 등 디카페인부터 싱글오리진까지 깔끔한 로스팅으로 인기.', url: 'https://unspecialty.com/' },
-      { name: '코스피어', cat: 'unspecialty', tag: '언스페셜티 입점', desc: '언스페셜티 몰에서 만나볼 수 있는 검증된 국내 스페셜티 로스터리.', url: 'https://unspecialty.com/' },
-      { name: '에어리', cat: 'unspecialty', tag: '언스페셜티 입점', desc: '화사하고 가벼운 클린컵 매력으로 사랑받는 언스페셜티 입점 로스터리.', url: 'https://unspecialty.com/' },
-      { name: '말릭커피', cat: 'unspecialty', tag: '언스페셜티 입점', desc: '개성 있는 싱글오리진과 탄탄한 로스팅 프로파일의 언스페셜티 입점 로스터리.', url: 'https://unspecialty.com/' }
+      { name: '언스페셜티 몰', cats: ['unspecialty'], tag: '스페셜티 플랫폼 · 월픽', desc: '매달 검증된 국내·글로벌 로스터리 월픽과 다양한 원두를 한 번에 만나는 플랫폼.', url: 'https://unspecialty.com/' },
+      { name: '로스터릭', pickLabel: "Angozo's Pick", cats: ['smartstore'], tag: '가성비 · 균형감', desc: '부담 없는 가격대의 중~중약배전 원두와 500g 데일리 라인업이 인기인 실속 로스터리.', url: 'https://smartstore.naver.com/rick' },
+      { name: '루비아커피', cats: ['smartstore', 'medium-dark'], tag: '고소 · 중강~강배전', desc: '산미 부담 없는 고소하고 묵직한 중강~강배전 원두를 찾는 분들에게 강력 추천.', url: 'https://smartstore.naver.com/rubiacoffee' },
+      { name: '모모스커피', pickLabel: "Angozo's Pick", cats: ['classic', 'medium-dark'], tag: '부산 · 정원·영도 매장 추천', desc: '월드 챔피언 배출 & 월드 베스트 100 선정! 온천장 정원과 영도 로스터리 등 매장 공간도 너무 아름답고 "에스쇼콜라"도 인기.', url: 'https://momos.co.kr/' },
+      { name: '커피리브레', cats: ['classic', 'medium-dark'], tag: '1세대 스페셜티 · 묵직함', desc: '국내 스페셜티 1세대 명가! "다크리브레"·"배드블러드" 등 묵직한 블렌드부터 싱글오리진까지 탄탄해요.', url: 'https://coffeelibre.kr/' },
+      { name: '빈브라더스', pickLabel: "Angozo's Pick", cats: ['classic', 'medium-dark'], tag: '합정·서울 · 깔끔함', desc: '고소한 "블랙수트" 블렌드부터 화사한 싱글오리진까지 선택지가 깔끔한 대표 로스터리.', url: 'https://www.beanbrothers.co.kr/' },
+      { name: '58미리커피로스터스', cats: ['smartstore'], tag: '스페셜티 · 온라인 인기', desc: '홈카페 유저들 사이에서 꾸준히 입소문 난 깔끔한 스페셜티 원두 로스터리.', url: 'https://smartstore.naver.com/58coffee' },
+      { name: '로우키', pickLabel: "Angozo's Pick", cats: ['classic'], tag: '서울 대표 · 스페셜티', desc: '깔끔하고 개성 있는 싱글오리진과 탄탄한 블렌드로 사랑받는 스페셜티 로스터리.', url: 'https://lowkeycoffee.com/' },
+      { name: '코스피어', pickLabel: "Angozo's Pick", cats: ['unspecialty', 'classic'], tag: '부산 · 용챔(KBrC 챔피언)', desc: '2019 코리아 브루어스 컵 챔피언 "용챔"(정형용 바리스타)이 운영하는 부산 대표 스페셜티 로스터리!', url: 'https://unspecialty.com/' },
+      { name: '에어리', cats: ['unspecialty', 'classic'], tag: '부산 중앙동 · 임정환 챔피언', desc: '2024 한국 바리스타 챔피언(WBC 5위) 임정환 바리스타가 이끄는 부산 로스터리! 갤러리처럼 정갈한 공간과 섬세한 추출이 매력적.', url: 'https://unspecialty.com/' },
+      { name: '나무사이로', pickLabel: "Angozo's Pick", cats: ['classic', 'medium-dark'], tag: '사직동 · 한옥 카페 명가', desc: '고즈넉한 한옥 매장 분위기가 너무 예쁜 1세대 스페셜티 명가! 깊은 밸런스로 호불호 없이 사랑받아요.', url: 'https://namusairo.com/' },
+      { name: '프릳츠 커피 컴퍼니', cats: ['classic', 'medium-dark'], tag: '공덕 도화점 · 고소·중강배전', desc: '사무실 바로 근처! "잘 되어 가시나"·"올드독" 등 고소하고 달콤한 중강배전 블렌드의 대명사.', url: 'https://fritz.co.kr/' },
+      { name: '아이덴티티커피랩', cats: ['classic'], tag: '연남·연희 · 언스페셜티', desc: '언스페셜티에서도 자주 소개되는 스페셜티 로스터리! 섬세하고 깔끔한 추출 퀄리티로 인기.', url: 'https://www.identity-coffeelab.co.kr/BRAND' },
+      { name: '센터커피', cats: ['classic'], tag: '서울숲 · 하이엔드', desc: '화사한 약배전 싱글오리진과 게이샤 등 하이엔드 스페셜티 원두로 유명한 로스터리.', url: 'https://www.centercoffee.co.kr/' },
+      { name: '먼스커피', cats: ['classic'], tag: '부산 · 챔피언 로스터리', desc: '국내 대회 우승 바리스타가 이끄는 감각적인 스페셜티 로스터리.', url: 'https://brand.naver.com/monthcoffee' },
+      { name: '헤베커피', cats: ['classic', 'medium-dark'], tag: '서울 · 데일리 & 디카페인', desc: '아시아·태평양 100대 카페 선정. 일상적인 홈브루용 블렌드와 디카페인 라인업이 탄탄해요.', url: 'https://brand.naver.com/hebecoffee' },
+      { name: '포멜로빈', cats: ['classic'], tag: '서울 · 컨템포러리', desc: '현대적인 스페셜티 캐릭터에 한국적인 미감을 조화롭게 담아내는 서울 로스터리.', url: 'https://pomellowbean.com/' },
+      { name: '클라리멘토', cats: ['unspecialty', 'classic'], tag: '일산·홍대 · 탭커피 & 힙한 라운지', desc: '일산과 홍대 서교동의 힙한 지하 라운지 & 탭(Tap) 브루잉이 매력적인 곳! 4가지 톤의 원두 라인업도 좋아요.', url: 'https://unspecialty.com/' },
+      { name: '커피화 로스터스', cats: ['unspecialty'], tag: '인천 송도 · 디카페인 맛집', desc: '인천 송도에서 시작된 한국적 감성의 스페셜티 브랜드! "고요 블렌드" 등 디카페인부터 싱글오리진까지 깔끔해요.', url: 'https://www.coffeehwa.com/' },
+      { name: '말릭커피', cats: ['unspecialty', 'classic'], tag: '홍대·상수 · 주택 개조 카페', desc: '2016년부터 홍대·상수동 붉은 벽돌 주택에서 직접 로스팅해 온 개성 있는 스페셜티 로스터리.', url: 'https://maliccoffee.imweb.me/' }
     ];
 
     const YOUTUBERS = [
@@ -848,8 +927,8 @@
       document.querySelectorAll('.main-tab').forEach(btn => {
         const active = btn.dataset.tab === tabId;
         btn.className = active
-          ? 'main-tab py-2 px-1 rounded-xl text-xs font-extrabold transition-all bg-[#2A1E17] text-white shadow-xs'
-          : 'main-tab py-2 px-1 rounded-xl text-xs font-bold transition-all bg-white text-[#6F5B4B] border border-[#E6DACB] hover:bg-[#F3ECE2]';
+          ? 'main-tab py-2 px-1 rounded-xl text-[11px] sm:text-xs font-extrabold transition-all bg-[#2A1E17] text-white shadow-xs'
+          : 'main-tab py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold transition-all bg-white text-[#6F5B4B] border border-[#E6DACB] hover:bg-[#F3ECE2]';
       });
 
       const doseWrap = document.getElementById('doseToggleWrap');
@@ -973,7 +1052,7 @@
                     <i data-lucide="droplets" class="w-3.5 h-3.5 text-[#C0743B]"></i>
                     물 붓는 순서
                   </h3>
-                  <span class="text-[10px] text-[#8A7565]">${isEasy ? '1바퀴≈8그람 · 서버 눈금' : '저울(g) 기준'}</span>
+                  <span class="text-[10px] text-[#8A7565]">${isEasy ? '500원 크기 1바퀴≈8그람 · 서버 눈금' : '저울(g) 기준'}</span>
                 </div>
                 ${variantToggleHtml}
                 <div class="space-y-2.5 text-xs">
@@ -982,10 +1061,10 @@
                       <div class="step-line"></div>
                       <span class="absolute left-0 top-0.5 w-5 h-5 rounded-full ${idx === 0 ? 'bg-[#C0743B]' : 'bg-[#2A1E17]'} text-white text-[10px] font-bold flex items-center justify-center">${idx + 1}</span>
                       <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5">
-                        <span class="font-bold text-[#2A1E17]">${formatTime(st.sec)} · ${st.label}</span>
+                        <span class="font-bold text-[#2A1E17]">${isEasy ? st.label : `${formatTime(st.sec)} · ${st.label}`}</span>
                         <span class="font-bold text-[#B86124]">${isEasy ? st.easy : st.gram}</span>
                       </div>
-                      <p class="text-[11px] text-[#7C6859] mt-0.5">${isEasy ? `${st.note} · (${st.gram})` : st.note}</p>
+                      <p class="text-[11px] text-[#7C6859] mt-0.5">${isEasy ? (st.easyNote || st.note) : st.note}</p>
                     </div>
                   `).join('')}
                 </div>
@@ -1102,9 +1181,10 @@
       if (countEl) countEl.textContent = all.length;
       const q = state.roasterySearch.trim().toLowerCase();
       const list = all.filter(r => {
-        if (state.roasteryFilter !== 'all' && r.cat !== state.roasteryFilter) return false;
+        const cats = r.cats || (r.cat ? [r.cat] : []);
+        if (state.roasteryFilter !== 'all' && !cats.includes(state.roasteryFilter)) return false;
         if (!q) return true;
-        return `${r.name} ${r.tag} ${r.desc}`.toLowerCase().includes(q);
+        return `${r.name} ${r.tag} ${r.desc} ${r.pickLabel || ''}`.toLowerCase().includes(q);
       });
 
       if (list.length === 0) {
@@ -1112,10 +1192,15 @@
         return;
       }
 
-      grid.innerHTML = list.map(r => `
-        <article class="bg-white rounded-2xl border border-[#EAE2D7] p-4 flex flex-col justify-between gap-3 hover:border-[#D4B89B] transition-colors">
+      grid.innerHTML = list.map(r => {
+        const badgeText = r.pickLabel || (r.pick ? "Angozo's Pick" : '');
+        return `
+        <article class="bg-white rounded-2xl border ${badgeText ? 'border-[#D4A373] ring-1 ring-[#D4A373]/25' : 'border-[#EAE2D7]'} p-4 flex flex-col justify-between gap-3 hover:border-[#D4B89B] transition-colors">
           <div>
-            <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FAF0E6] text-[#9A4E1C] mb-2">${r.tag}</span>
+            <div class="flex flex-wrap items-center gap-1.5 mb-2">
+              ${badgeText ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#2A1E17] text-[#F5D0A9]">★ ${badgeText}</span>` : ''}
+              <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FAF0E6] text-[#9A4E1C]">${r.tag}</span>
+            </div>
             <h3 class="text-sm sm:text-base font-extrabold text-[#2A1E17]">${r.name}</h3>
             <p class="text-xs text-[#5C4738] leading-relaxed mt-1.5">${r.desc}</p>
           </div>
@@ -1131,7 +1216,7 @@
             </a>
           `}
         </article>
-      `).join('');
+      `}).join('');
     }
 
     function renderYoutubers() {
@@ -1364,7 +1449,7 @@
               : 'mode-btn px-2.5 py-1 text-[11px] sm:text-xs font-semibold rounded-md transition-colors text-[#6F5B4B]';
           });
           document.getElementById('modeNotice').innerHTML = state.mode === 'easy'
-            ? '<i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#C0743B]"></i><span>현재 보기: <strong class="text-[#2A1E17]">바퀴 수(1바퀴≈8g) · 서버 눈금</strong></span>'
+            ? '<i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#C0743B]"></i><span>현재 보기: <strong class="text-[#2A1E17]">500원 크기 1바퀴≈8g · 서버 눈금</strong></span>'
             : '<i data-lucide="scale" class="w-3.5 h-3.5 text-[#C0743B]"></i><span>현재 보기: <strong class="text-[#2A1E17]">저울(g) 기준</strong></span>';
           renderRecipes();
           if (window.lucide) window.lucide.createIcons();
@@ -1451,7 +1536,7 @@
       });
 
       // Origins in Etc tab
-      document.getElementById('tab-etc').addEventListener('click', (e) => {
+      document.getElementById('originSection').addEventListener('click', (e) => {
         const oBtn = e.target.closest('button[data-origin]');
         if (oBtn) {
           state.selectedOrigin = oBtn.dataset.origin;
@@ -1495,26 +1580,31 @@
 
       document.getElementById('suggestForm').addEventListener('submit', (e) => {
         e.preventDefault();
+        const reporter = document.getElementById('sugReporter').value.trim();
         const name = document.getElementById('sugName').value.trim();
-        const tag = document.getElementById('sugTag').value.trim() || '동료 제보';
+        const tag = document.getElementById('sugTag').value.trim() || '동료 추천';
         const desc = document.getElementById('sugDesc').value.trim();
         const url = document.getElementById('sugUrl').value.trim();
-        if (!name || !desc) return;
+        if (!reporter || !name || !desc) return;
 
-        const entry = { name, cat: 'classic', tag: `동료 제보 · ${tag}`, desc, url };
+        const entry = { name, pickLabel: `${reporter}'s Pick`, cats: ['classic'], tag, desc, url };
         try {
           const prev = JSON.parse(localStorage.getItem('kcoc_custom_roasteries_v1') || '[]');
           prev.unshift(entry);
           localStorage.setItem('kcoc_custom_roasteries_v1', JSON.stringify(prev));
         } catch (err) {}
 
-        const shareStr = `[탕비실 로스터리 제보]\n- 이름: ${name}\n- 태그: ${tag}\n- 한줄평: ${desc}${url ? `\n- 링크: ${url}` : ''}`;
+        const shareStr = `[탕비실 로스터리 제보]\n- 제보자: ${reporter}\n- 로스터리: ${name}\n- 태그: ${tag}\n- 한줄평: ${desc}${url ? `\n- 링크: ${url}` : ''}`;
         copyShareText(shareStr);
         e.target.reset();
         closeSuggest();
         renderRoasteries();
         if (window.lucide) window.lucide.createIcons();
         showCoffeeToast('리스트에 추가되고 제보 내용이 복사되었어요!');
+      });
+
+      document.getElementById('creatorCreditBtn').addEventListener('click', () => {
+        showCoffeeToast('어려우면 언제든 찾아오세요! 맛있는 커피 같이 나눠 마셔요 ☕');
       });
 
       document.addEventListener('keydown', (e) => {
