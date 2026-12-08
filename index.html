@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>우리 회사 탕비실 핸드드립 레시피북</title>
+  <title>KCOC 탕비실 커피북</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <style>
@@ -14,7 +14,6 @@
       --espresso: #2A1E17;
       --roast: #6F4E37;
       --caramel: #C0743B;
-      --card-border: #EAE2D7;
     }
 
     body {
@@ -43,7 +42,7 @@
     }
 
     .soft-scroll::-webkit-scrollbar {
-      height: 6px;
+      height: 5px;
     }
     .soft-scroll::-webkit-scrollbar-thumb {
       background: #D8CBB9;
@@ -52,182 +51,283 @@
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
-  <!-- Header -->
+  <!-- Sticky Header + 4-Tab Bar -->
   <header class="sticky top-0 z-30 bg-[#FAF7F2]/95 backdrop-blur border-b border-[#EAE2D7]">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2.5">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-[#2A1E17] text-[#FAF7F2] flex items-center justify-center shrink-0 shadow-sm">
-          <i data-lucide="coffee" class="w-5 h-5"></i>
-        </div>
-        <div class="min-w-0">
-          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-[#2A1E17] truncate">
-            탕비실 핸드드립 레시피북
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <!-- Top Row: KCOC Logo + Short Title + Easy/Gram Toggle -->
+      <div class="h-14 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <img src="data:image/png;base64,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" alt="KCOC 로고" class="h-6 sm:h-7 w-auto shrink-0 object-contain" />
+          <div class="h-4 w-px bg-[#DFD4C5] shrink-0"></div>
+          <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-[#2A1E17] truncate">
+            탕비실 커피북
           </h1>
-          <p class="text-[11px] sm:text-xs text-[#7C6859] truncate">
-            저울·온도계 없어도 실패 없이 내리는 사내 커피 가이드
-          </p>
         </div>
-      </div>
 
-      <div class="flex items-center gap-2 shrink-0">
-        <!-- Easy vs Scale Mode Toggle -->
-        <div class="inline-flex items-center bg-[#EFE8DD] p-0.5 rounded-lg border border-[#E2D6C6]" role="group" aria-label="계량 방식 선택">
-          <button type="button" data-mode="easy" class="mode-btn px-2.5 py-1 text-xs font-semibold rounded-md transition-colors bg-[#2A1E17] text-white shadow-sm">
+        <div id="doseToggleWrap" class="inline-flex items-center bg-[#EFE8DD] p-0.5 rounded-lg border border-[#E2D6C6] shrink-0" role="group" aria-label="계량 방식 선택">
+          <button type="button" data-mode="easy" class="mode-btn px-2.5 py-1 text-[11px] sm:text-xs font-semibold rounded-md transition-colors bg-[#2A1E17] text-white shadow-xs">
             저울 없음
           </button>
-          <button type="button" data-mode="gram" class="mode-btn px-2.5 py-1 text-xs font-semibold rounded-md transition-colors text-[#6F5B4B]">
+          <button type="button" data-mode="gram" class="mode-btn px-2.5 py-1 text-[11px] sm:text-xs font-semibold rounded-md transition-colors text-[#6F5B4B]">
             저울(g)
           </button>
         </div>
-        <button id="openCompareBtn" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-[#E2D6C6] text-[#4A372B] hover:bg-[#F3ECE2] transition-colors">
-          <i data-lucide="table-2" class="w-3.5 h-3.5"></i>
-          한눈에 비교
-        </button>
       </div>
+
+      <!-- Bottom Row: 4 Clean Navigation Tabs -->
+      <nav id="mainTabBar" class="grid grid-cols-4 gap-1 pb-2" aria-label="메인 메뉴">
+        <button type="button" data-tab="recipes" class="main-tab py-2 px-1 rounded-xl text-xs font-extrabold transition-all bg-[#2A1E17] text-white shadow-xs">
+          레시피
+        </button>
+        <button type="button" data-tab="gear" class="main-tab py-2 px-1 rounded-xl text-xs font-bold transition-all bg-white text-[#6F5B4B] border border-[#E6DACB] hover:bg-[#F3ECE2]">
+          장비 추천
+        </button>
+        <button type="button" data-tab="roasteries" class="main-tab py-2 px-1 rounded-xl text-xs font-bold transition-all bg-white text-[#6F5B4B] border border-[#E6DACB] hover:bg-[#F3ECE2]">
+          로스터리
+        </button>
+        <button type="button" data-tab="etc" class="main-tab py-2 px-1 rounded-xl text-xs font-bold transition-all bg-white text-[#6F5B4B] border border-[#E6DACB] hover:bg-[#F3ECE2]">
+          기타
+        </button>
+      </nav>
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-7">
-    <!-- Office Pantry Equipment Guide Banner -->
-    <section class="mb-6 bg-white rounded-2xl border border-[#EAE2D7] shadow-xs overflow-hidden">
-      <button id="toggleGearGuideBtn" type="button" class="w-full px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 text-left bg-[#FDFBF8] hover:bg-[#F7F1E8] transition-colors">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <span class="w-7 h-7 rounded-lg bg-[#FDECE4] text-[#B84A1E] flex items-center justify-center shrink-0">
-            <i data-lucide="wrench" class="w-4 h-4"></i>
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5">
+    <!-- ==================== TAB 1: 레시피 ==================== -->
+    <div id="tab-recipes" class="tab-panel space-y-5">
+      <!-- Collapsible Pantry Equipment Tips (Collapsed by default on mobile to keep page sleek) -->
+      <section class="bg-white rounded-2xl border border-[#EAE2D7] overflow-hidden">
+        <button id="toggleGearGuideBtn" type="button" class="w-full px-4 py-3 flex items-center justify-between gap-2 text-left bg-[#FDFBF8] hover:bg-[#F7F1E8] transition-colors">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-6 h-6 rounded-lg bg-[#FDECE4] text-[#B84A1E] flex items-center justify-center shrink-0">
+              <i data-lucide="wrench" class="w-3.5 h-3.5"></i>
+            </span>
+            <span class="text-xs sm:text-sm font-extrabold text-[#2A1E17] truncate">우리 탕비실 장비 사용 3가지 팁 (1바퀴≈8g · 서버 눈금)</span>
+          </div>
+          <span id="gearGuideChevron" class="text-[#7C6859] shrink-0 transition-transform" style="transform: rotate(180deg);">
+            <i data-lucide="chevron-up" class="w-4 h-4"></i>
           </span>
-          <div class="min-w-0">
-            <h2 class="text-xs sm:text-sm font-extrabold text-[#2A1E17]">우리 탕비실 장비로 쉽게 내리는 3가지 팁</h2>
-            <p class="text-[11px] text-[#7C6859] truncate">저울·온도계 없이 주둥이 얇은 주전자(1바퀴≈8g), 자동 그라인더, V60·칼리타·블루보틀로 OK!</p>
+        </button>
+        <div id="gearGuideBody" class="hidden px-4 py-3.5 border-t border-[#EFE8DD] grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="p-3 rounded-xl bg-[#FAF7F2] border border-[#EFE8DD]">
+            <div class="font-bold text-[#2A1E17] flex items-center gap-1.5 mb-1">
+              <i data-lucide="flame" class="w-3.5 h-3.5 text-[#C0743B]"></i>
+              물 끓이기 &amp; 주전자 (1바퀴 ≈ 8g)
+            </div>
+            <p class="text-[#5C4738] leading-relaxed">
+              물 끓여서 <strong>주둥이 가느다란 주전자에 옮겨 담고 30초~1분만 식히면</strong> 끝! 천천히 빙글 <strong>1바퀴 돌릴 때 약 8g</strong> 부어진다고 생각하세요.
+            </p>
+          </div>
+          <div class="p-3 rounded-xl bg-[#FAF7F2] border border-[#EFE8DD]">
+            <div class="font-bold text-[#2A1E17] flex items-center gap-1.5 mb-1">
+              <i data-lucide="cog" class="w-3.5 h-3.5 text-[#C0743B]"></i>
+              그라인더 선택
+            </div>
+            <p class="text-[#5C4738] leading-relaxed">
+              스댕 칼날 그라인더보다 <strong>자동 분쇄도 조절 그라인더</strong>를 쓰세요! 굵기는 <strong>중간~굵은 소금</strong> 정도가 무난합니다.
+            </p>
+          </div>
+          <div class="p-3 rounded-xl bg-[#FAF7F2] border border-[#EFE8DD]">
+            <div class="font-bold text-[#2A1E17] flex items-center gap-1.5 mb-1">
+              <i data-lucide="cup-soda" class="w-3.5 h-3.5 text-[#C0743B]"></i>
+              드리퍼 3종 &amp; 서버 눈금
+            </div>
+            <p class="text-[#5C4738] leading-relaxed">
+              <strong>V60 · 칼리타 · 블루보틀</strong> 셋 다 그대로 OK! 마지막 물 타기는 <strong>유리 서버 눈금</strong> 보고 맞추면 됩니다.
+            </p>
           </div>
         </div>
-        <span id="gearGuideChevron" class="text-[#7C6859] shrink-0 transition-transform">
-          <i data-lucide="chevron-up" class="w-4 h-4"></i>
-        </span>
-      </button>
+      </section>
 
-      <div id="gearGuideBody" class="px-4 sm:px-5 py-4 border-t border-[#EFE8DD] grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-        <div class="p-3 rounded-xl bg-[#FAF7F2] border border-[#EFE8DD]">
-          <div class="font-bold text-[#2A1E17] flex items-center gap-1.5 mb-1">
-            <i data-lucide="flame" class="w-3.5 h-3.5 text-[#C0743B]"></i>
-            물 끓이기 &amp; 주전자 (1바퀴 ≈ 8g)
-          </div>
-          <p class="text-[#5C4738] leading-relaxed">
-            물 끓여서 <strong>주둥이 가느다란 주전자에 옮겨 담고 30초~1분만 식히면</strong> 끝! 천천히 빙글 <strong>1바퀴 돌릴 때 약 8g</strong> 부어진다고 생각하세요.
-          </p>
+      <!-- 10초 오늘의 레시피 추천 -->
+      <section id="quizSection" class="bg-white rounded-2xl border border-[#EAE2D7] p-4 sm:p-5">
+        <div class="mb-3">
+          <h2 class="text-sm sm:text-base font-extrabold text-[#2A1E17] flex items-center gap-1.5">
+            <i data-lucide="wand-2" class="w-4 h-4 text-[#C0743B]"></i>
+            10초 오늘의 레시피 추천
+          </h2>
+          <p class="text-[11px] text-[#7C6859] mt-0.5">3개만 고르면 지금 딱 맞는 레시피와 바퀴 수를 알려드려요.</p>
         </div>
 
-        <div class="p-3 rounded-xl bg-[#FAF7F2] border border-[#EFE8DD]">
-          <div class="font-bold text-[#2A1E17] flex items-center gap-1.5 mb-1">
-            <i data-lucide="cog" class="w-3.5 h-3.5 text-[#C0743B]"></i>
-            그라인더 선택
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+          <div class="lg:col-span-7 space-y-2.5 text-xs">
+            <div>
+              <span class="block text-[11px] font-bold text-[#6F4E37] mb-1.5">1. 오늘 원두 색깔은?</span>
+              <div class="flex flex-wrap gap-1.5" data-quiz-group="bean">
+                <button type="button" data-q-key="bean" data-q-val="dark" class="quiz-btn px-3 py-1.5 rounded-lg font-semibold border bg-[#2A1E17] text-white border-[#2A1E17]">진한 갈색·기름기</button>
+                <button type="button" data-q-key="bean" data-q-val="light" class="quiz-btn px-3 py-1.5 rounded-lg font-semibold border bg-[#FAF7F2] text-[#5C4738] border-[#E4D9CB]">밝은 갈색·보송</button>
+                <button type="button" data-q-key="bean" data-q-val="unknown" class="quiz-btn px-3 py-1.5 rounded-lg font-semibold border bg-[#FAF7F2] text-[#5C4738] border-[#E4D9CB]">잘 모르겠음</button>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-4">
+              <div>
+                <span class="block text-[11px] font-bold text-[#6F4E37] mb-1.5">2. 몇 잔?</span>
+                <div class="flex gap-1.5" data-quiz-group="cups">
+                  <button type="button" data-q-key="cups" data-q-val="1" class="quiz-btn px-3 py-1.5 rounded-lg font-semibold border bg-[#2A1E17] text-white border-[#2A1E17]">혼자 1잔</button>
+                  <button type="button" data-q-key="cups" data-q-val="2" class="quiz-btn px-3 py-1.5 rounded-lg font-semibold border bg-[#FAF7F2] text-[#5C4738] border-[#E4D9CB]">둘이 2잔</button>
+                </div>
+              </div>
+              <div>
+                <span class="block text-[11px] font-bold text-[#6F4E37] mb-1.5">3. 온도</span>
+                <div class="flex gap-1.5" data-quiz-group="temp">
+                  <button type="button" data-q-key="temp" data-q-val="hot" class="quiz-btn px-3 py-1.5 rounded-lg font-semibold border bg-[#2A1E17] text-white border-[#2A1E17]">따뜻하게</button>
+                  <button type="button" data-q-key="temp" data-q-val="ice" class="quiz-btn px-3 py-1.5 rounded-lg font-semibold border bg-[#FAF7F2] text-[#5C4738] border-[#E4D9CB]">아이스</button>
+                </div>
+              </div>
+            </div>
           </div>
-          <p class="text-[#5C4738] leading-relaxed">
-            스댕 칼날 그라인더보다 <strong>자동 분쇄도 조절 그라인더</strong>를 쓰세요! 굵기는 <strong>중간~굵은 소금</strong> 정도가 무난합니다.
-          </p>
-        </div>
 
-        <div class="p-3 rounded-xl bg-[#FAF7F2] border border-[#EFE8DD]">
-          <div class="font-bold text-[#2A1E17] flex items-center gap-1.5 mb-1">
-            <i data-lucide="cup-soda" class="w-3.5 h-3.5 text-[#C0743B]"></i>
-            드리퍼 3종 &amp; 눈대중
+          <div id="quizResultBox" class="lg:col-span-5 p-3.5 rounded-xl bg-[#FDF8F1] border border-[#E6CEB5]">
+            <!-- Rendered via JS -->
           </div>
-          <p class="text-[#5C4738] leading-relaxed">
-            <strong>V60 · 칼리타 · 블루보틀</strong> 셋 다 그대로 OK! 마지막 물 타기는 <strong>유리 서버 눈금</strong> 보고 맞추면 됩니다.
-          </p>
         </div>
+      </section>
+
+      <!-- Recipe Filter Bar -->
+      <section class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+        <div id="filterBar" class="flex flex-wrap items-center gap-1.5">
+          <button type="button" data-filter="all" class="filter-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-[#2A1E17] text-white">전체 (4)</button>
+          <button type="button" data-filter="basic" class="filter-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-[#5C4738] border border-[#E2D6C6] hover:bg-[#F3ECE2]">1인 기본·초보</button>
+          <button type="button" data-filter="two-cup" class="filter-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-[#5C4738] border border-[#E2D6C6] hover:bg-[#F3ECE2]">2인분</button>
+          <button type="button" data-filter="fruity" class="filter-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-[#5C4738] border border-[#E2D6C6] hover:bg-[#F3ECE2]">과일향·산미</button>
+        </div>
+        <div id="modeNotice" class="text-[11px] text-[#7C6859] flex items-center gap-1">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#C0743B]"></i>
+          <span>현재 보기: <strong class="text-[#2A1E17]">바퀴 수(1바퀴≈8g) · 서버 눈금</strong></span>
+        </div>
+      </section>
+
+      <!-- Recipe Cards -->
+      <section id="recipeGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start"></section>
+
+      <!-- 5초 비교표 -->
+      <section class="bg-white rounded-2xl border border-[#EAE2D7] overflow-hidden">
+        <div class="px-4 sm:px-5 py-3.5 border-b border-[#EFE8DD] bg-[#FDFBF8]">
+          <h2 class="text-sm sm:text-base font-bold text-[#2A1E17]">뭘로 내릴지 5초 만에 고르기</h2>
+          <p class="text-[11px] text-[#7C6859] mt-0.5">처음이라면 무조건 <strong>정인성 484</strong>부터 시작해 보세요!</p>
+        </div>
+        <div class="overflow-x-auto soft-scroll">
+          <table class="w-full text-left border-collapse min-w-[620px]">
+            <thead>
+              <tr class="bg-[#FAF7F2] text-[11px] text-[#7C6859] border-b border-[#EFE8DD]">
+                <th class="py-2.5 px-4 font-semibold">레시피</th>
+                <th class="py-2.5 px-4 font-semibold">원두 종류 (색깔·느낌)</th>
+                <th class="py-2.5 px-4 font-semibold">붓는 바퀴 수 (1바퀴≈8g)</th>
+                <th class="py-2.5 px-4 font-semibold">아이스로 마실 때</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#F1EAE0] text-xs text-[#3E2D23]">
+              <tr>
+                <td class="py-3 px-4 font-bold text-[#2A1E17]">정인성 484 <span class="text-[10px] px-1.5 py-0.5 rounded bg-[#FDECE4] text-[#B84A1E]">기본</span></td>
+                <td class="py-3 px-4"><strong>진한 갈색 · 기름기 반들</strong> (고소)</td>
+                <td class="py-3 px-4 font-medium">5→10→5바퀴 + 130그람 (서버 250선)</td>
+                <td class="py-3 px-4 text-[#1E6B52] font-medium">물 안 타고 얼음 듬뿍 녹이기</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-bold text-[#2A1E17]">정인성 243 <span class="text-[10px] px-1.5 py-0.5 rounded bg-[#E6F4F1] text-[#17695A]">2인분</span></td>
+                <td class="py-3 px-4"><strong>진한·밝은 갈색 모두 OK</strong></td>
+                <td class="py-3 px-4 font-medium">8→15→11바퀴 + 210그람 (서버 420선)</td>
+                <td class="py-3 px-4 text-[#1E6B52] font-medium">물 안 타고 얼음 듬뿍 → 2잔 나누기</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-bold text-[#2A1E17]">정인성 4666</td>
+                <td class="py-3 px-4"><strong>밝은 갈색 · 보송보송</strong> (과일향)</td>
+                <td class="py-3 px-4 font-medium">5→8→8→8바퀴 + 90그람 (서버 270선)</td>
+                <td class="py-3 px-4 text-[#1E6B52] font-medium">마지막 3차만 5바퀴 붓고 얼음</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-bold text-[#2A1E17]">카츠야 4:6</td>
+                <td class="py-3 px-4"><strong>모든 원두 OK</strong> (단맛·산미 조절)</td>
+                <td class="py-3 px-4 font-medium">6→9→8→8→8바퀴 (물 타기 없음)</td>
+                <td class="py-3 px-4 text-[#1E6B52] font-medium">얼음 먼저 넣고 매번 절반 바퀴</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== TAB 2: 장비 추천 ==================== -->
+    <div id="tab-gear" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-[#EAE2D7] p-4 sm:p-5">
+        <h2 class="text-base sm:text-lg font-extrabold text-[#2A1E17] flex items-center gap-2">
+          <i data-lucide="shopping-bag" class="w-5 h-5 text-[#C0743B]"></i>
+          단계별 홈카페 장비 추천
+        </h2>
+        <p class="text-xs text-[#7C6859] mt-1">
+          처음부터 비싼 장비 살 필요 없어요! <strong>1단계 완전 입문</strong>만 챙겨도 카페 부럽지 않은 한 잔이 나옵니다.
+        </p>
       </div>
-    </section>
+      <div id="gearTierContainer" class="space-y-6"></div>
+    </div>
 
-    <!-- Filter Bar -->
-    <section class="mb-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-      <div id="filterBar" class="flex flex-wrap items-center gap-2">
-        <button type="button" data-filter="all" class="filter-chip px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-[#2A1E17] text-white shadow-sm">
-          전체 (4)
-        </button>
-        <button type="button" data-filter="basic" class="filter-chip px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-white text-[#5C4738] border border-[#E2D6C6] hover:bg-[#F3ECE2]">
-          1인 기본 · 초보 추천
-        </button>
-        <button type="button" data-filter="two-cup" class="filter-chip px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-white text-[#5C4738] border border-[#E2D6C6] hover:bg-[#F3ECE2]">
-          2인분 같이 마시기
-        </button>
-        <button type="button" data-filter="fruity" class="filter-chip px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-white text-[#5C4738] border border-[#E2D6C6] hover:bg-[#F3ECE2]">
-          과일향 · 산미 원두
-        </button>
-      </div>
-
-      <div id="modeNotice" class="text-xs text-[#7C6859] flex items-center gap-1.5">
-        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#C0743B]"></i>
-        <span>현재 보기: <strong class="text-[#2A1E17]">저울 없이 바퀴 수(1바퀴≈8g)·스푼 기준</strong></span>
-      </div>
-    </section>
-
-    <!-- Recipe Cards Grid (2-col on desktop for easy reading without crowding) -->
-    <section id="recipeGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
-      <!-- Rendered via JS -->
-    </section>
-
-    <!-- Comparison Section -->
-    <section id="compareSection" class="mt-10 bg-white rounded-2xl border border-[#EAE2D7] shadow-sm overflow-hidden">
-      <div class="px-5 py-4 border-b border-[#EFE8DD] flex items-center justify-between gap-2 bg-[#FDFBF8]">
+    <!-- ==================== TAB 3: 로스터리 ==================== -->
+    <div id="tab-roasteries" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-[#EAE2D7] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 class="text-base font-bold text-[#2A1E17]">뭘로 내릴지 5초 만에 고르기</h2>
-          <p class="text-xs text-[#7C6859] mt-0.5">복잡한 건 빼고 상황별로 딱 골라보세요. 처음이라면 무조건 <strong>484</strong>부터!</p>
+          <h2 class="text-base sm:text-lg font-extrabold text-[#2A1E17] flex items-center gap-2">
+            <i data-lucide="store" class="w-5 h-5 text-[#C0743B]"></i>
+            믿고 주문하는 추천 로스터리 (<span id="roasteryTotalCount">18</span>곳)
+          </h2>
+          <p class="text-xs text-[#7C6859] mt-0.5">국내 스페셜티 팬들이 즐겨 찾는 검증된 로스터리 리스트예요.</p>
         </div>
-        <span class="hidden sm:inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded-full bg-[#F3ECE2] text-[#6F4E37]">
-          <i data-lucide="coffee" class="w-3 h-3"></i>
-          탕비실 4종
-        </span>
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
+          <div class="relative w-full sm:w-56">
+            <i data-lucide="search" class="w-4 h-4 text-[#9A8574] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="roasterySearchInput" type="text" placeholder="로스터리 이름·특징 검색..." class="w-full pl-9 pr-3 py-2 text-xs bg-[#FAF7F2] border border-[#E2D6C6] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C0743B]/25" />
+          </div>
+          <button id="openSuggestModalBtn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#C0743B] hover:bg-[#A65F2A] text-white text-xs font-bold shrink-0 transition-colors shadow-xs">
+            <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
+            <span>로스터리 제보하기</span>
+          </button>
+        </div>
       </div>
-      <div class="overflow-x-auto soft-scroll">
-        <table class="w-full text-left border-collapse min-w-[620px]">
-          <thead>
-            <tr class="bg-[#FAF7F2] text-[11px] uppercase tracking-wider text-[#7C6859] border-b border-[#EFE8DD]">
-              <th class="py-3 px-4 font-semibold">레시피</th>
-              <th class="py-3 px-4 font-semibold">원두 종류 (색깔·느낌)</th>
-              <th class="py-3 px-4 font-semibold">붓는 바퀴 수 (1바퀴≈8g)</th>
-              <th class="py-3 px-4 font-semibold">언제 쓰면 좋을까?</th>
-              <th class="py-3 px-4 font-semibold">아이스로 마실 때</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-[#F1EAE0] text-xs sm:text-[13px] text-[#3E2D23]">
-            <tr class="hover:bg-[#FDFBF8] transition-colors">
-              <td class="py-3.5 px-4 font-bold text-[#2A1E17]">정인성 484 <span class="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-[#FDECE4] text-[#B84A1E]">기본</span></td>
-              <td class="py-3.5 px-4"><strong>진한 갈색 · 기름기 반들</strong><br/><span class="text-[11px] text-[#7C6859]">고소·초콜릿·견과류 원두</span></td>
-              <td class="py-3.5 px-4 font-medium">5 → 10 → 5바퀴<br/><span class="text-[11px] text-[#7C6859]">+ 130그람 · 서버 250선 (2분 40초)</span></td>
-              <td class="py-3.5 px-4">혼자 무난하고 고소하게 마실 때</td>
-              <td class="py-3.5 px-4 text-[#1E6B52] font-medium">물 안 타고 얼음 듬뿍 녹이기</td>
-            </tr>
-            <tr class="hover:bg-[#FDFBF8] transition-colors">
-              <td class="py-3.5 px-4 font-bold text-[#2A1E17]">정인성 243 <span class="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-[#E6F4F1] text-[#17695A]">2인분</span></td>
-              <td class="py-3.5 px-4"><strong>진한·밝은 갈색 모두 OK</strong><br/><span class="text-[11px] text-[#7C6859]">어떤 원두든 무난하게</span></td>
-              <td class="py-3.5 px-4 font-medium">8 → 15 → 11바퀴<br/><span class="text-[11px] text-[#7C6859]">+ 210그람 · 서버 420선 (2분 40초)</span></td>
-              <td class="py-3.5 px-4">동료랑 둘이 한 번에 2잔 내릴 때</td>
-              <td class="py-3.5 px-4 text-[#1E6B52] font-medium">물 안 타고 얼음 듬뿍 → 2잔 나누기</td>
-            </tr>
-            <tr class="hover:bg-[#FDFBF8] transition-colors">
-              <td class="py-3.5 px-4 font-bold text-[#2A1E17]">정인성 4666</td>
-              <td class="py-3.5 px-4"><strong>밝은 갈색 · 기름기 없이 보송</strong><br/><span class="text-[11px] text-[#7C6859]">과일향·꽃향·상큼한 원두</span></td>
-              <td class="py-3.5 px-4 font-medium">5 → 8 → 8 → 8바퀴<br/><span class="text-[11px] text-[#7C6859]">+ 90그람 · 서버 270선 (약 2분 30초)</span></td>
-              <td class="py-3.5 px-4">향긋·상큼한 원두 맛 살릴 때</td>
-              <td class="py-3.5 px-4 text-[#1E6B52] font-medium">마지막 3차만 5바퀴 붓고 얼음</td>
-            </tr>
-            <tr class="hover:bg-[#FDFBF8] transition-colors">
-              <td class="py-3.5 px-4 font-bold text-[#2A1E17]">카츠야 4:6</td>
-              <td class="py-3.5 px-4"><strong>밝은·진한 갈색 모두 OK</strong><br/><span class="text-[11px] text-[#7C6859]">단맛·산미 직접 조절용</span></td>
-              <td class="py-3.5 px-4 font-medium">6 → 9 → 8 → 8 → 8바퀴<br/><span class="text-[11px] text-[#7C6859]">물 타기 없음 (3분 30초)</span></td>
-              <td class="py-3.5 px-4">단맛·산미를 취향대로 조절할 때</td>
-              <td class="py-3.5 px-4 text-[#1E6B52] font-medium">얼음 먼저 넣고 매번 절반 바퀴</td>
-            </tr>
-          </tbody>
-        </table>
+
+      <div id="roasteryFilterBar" class="flex flex-wrap gap-1.5">
+        <button type="button" data-r-filter="all" class="r-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-[#2A1E17] text-white">전체</button>
+        <button type="button" data-r-filter="unspecialty" class="r-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-[#5C4738] border border-[#E2D6C6]">언스페셜티 입점</button>
+        <button type="button" data-r-filter="classic" class="r-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-[#5C4738] border border-[#E2D6C6]">인기·대표 로스터리</button>
+        <button type="button" data-r-filter="smartstore" class="r-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-[#5C4738] border border-[#E2D6C6]">가성비·데일리</button>
       </div>
-    </section>
+
+      <div id="roasteryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </div>
+
+    <!-- ==================== TAB 4: 기타 (유튜버 + 출장 산지 도감) ==================== -->
+    <div id="tab-etc" class="tab-panel hidden space-y-6">
+      <!-- 추천 커피 유튜버 -->
+      <section class="bg-white rounded-2xl border border-[#EAE2D7] p-4 sm:p-5">
+        <div class="mb-4">
+          <h2 class="text-base sm:text-lg font-extrabold text-[#2A1E17] flex items-center gap-2">
+            <i data-lucide="youtube" class="w-5 h-5 text-[#CC0000]"></i>
+            구독해 두면 좋은 커피 유튜버 5선
+          </h2>
+          <p class="text-xs text-[#7C6859] mt-0.5">레시피·장비 리뷰·원두 트렌드까지 쉽고 재밌게 배울 수 있는 채널들이에요.</p>
+        </div>
+        <div id="youtuberGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      </section>
+
+      <!-- 출장 산지 원두 도감 (참고용) -->
+      <section class="bg-white rounded-2xl border border-[#EAE2D7] p-4 sm:p-5">
+        <div class="mb-3">
+          <h2 class="text-base font-extrabold text-[#2A1E17] flex items-center gap-2">
+            <i data-lucide="globe-2" class="w-5 h-5 text-[#C0743B]"></i>
+            출장 산지별 원두 특징 도감 (가벼운 참고용)
+          </h2>
+          <p class="text-xs text-[#7C6859] mt-1 leading-relaxed">
+            출장 다녀온 동료가 원두를 사 왔을 때 참고해 보세요!
+            <span class="block text-[11px] text-[#9A4E1C] mt-0.5">※ 최근에는 가공 방식(워시드·내추럴·무산소 발효 등)이 매우 다양해져, 산지별 전통 특징은 가벼운 재미·참고용으로만 봐주세요.</span>
+          </p>
+        </div>
+
+        <div id="originChips" class="flex flex-wrap gap-1.5 mb-3"></div>
+        <div id="originDetailBox" class="p-4 rounded-xl bg-[#FAF7F2] border border-[#EAE2D7] text-xs leading-relaxed"></div>
+      </section>
+    </div>
   </main>
 
-  <!-- Footer -->
   <footer class="mt-8 border-t border-[#EAE2D7] bg-[#F5EFE6]/60 py-5 px-4 text-center text-xs text-[#7C6859]">
-    <p>사내 탕비실 핸드드립 레시피북 · 썸네일을 누르면 원본 유튜브 영상을 바로 볼 수 있습니다.</p>
+    <p>KCOC 탕비실 커피북 · 썸네일을 누르면 원본 유튜브 영상을 바로 볼 수 있습니다.</p>
   </footer>
 
   <!-- YouTube Video Modal -->
@@ -238,7 +338,7 @@
           <h3 id="videoModalTitle" class="text-sm sm:text-base font-bold text-[#2A1E17] truncate">영상 제목</h3>
           <p id="videoModalChannel" class="text-xs text-[#7C6859] truncate">채널명</p>
         </div>
-        <button id="closeVideoModal" type="button" class="w-8 h-8 rounded-lg flex items-center justify-center text-[#6F5B4B] hover:bg-[#F3ECE2] transition-colors shrink-0" aria-label="영상 닫기">
+        <button id="closeVideoModal" type="button" class="w-8 h-8 rounded-lg flex items-center justify-center text-[#6F5B4B] hover:bg-[#F3ECE2] shrink-0" aria-label="영상 닫기">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -247,7 +347,7 @@
       </div>
       <div class="px-4 sm:px-5 py-3 bg-[#FAF7F2] flex flex-wrap items-center justify-between gap-2 text-xs">
         <span class="text-[#7C6859]">영상이 재생되지 않으면 유튜브 앱에서 직접 열어보세요.</span>
-        <a id="videoExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#CC0000] text-white font-semibold hover:bg-[#B00000] transition-colors">
+        <a id="videoExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#CC0000] text-white font-semibold hover:bg-[#B00000]">
           <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
           유튜브에서 열기
         </a>
@@ -258,23 +358,21 @@
   <!-- Interactive Brew Timer Modal -->
   <div id="timerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
     <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-[#EAE2D7]">
-      <!-- Timer Header -->
       <div class="px-5 py-4 bg-[#2A1E17] text-white flex items-center justify-between gap-3">
         <div class="min-w-0">
           <span class="text-[11px] font-semibold uppercase tracking-wider text-[#E0B088]">실시간 따라하기 타이머</span>
           <h3 id="timerTitle" class="text-base font-bold truncate mt-0.5">레시피 이름</h3>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
-          <button id="toggleSoundBtn" type="button" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors" title="알림음 켜기/끄기" aria-label="알림음 전환">
+          <button id="toggleSoundBtn" type="button" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center" aria-label="알림음 전환">
             <i id="soundIcon" data-lucide="volume-2" class="w-4 h-4"></i>
           </button>
-          <button id="closeTimerModal" type="button" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors" aria-label="타이머 닫기">
+          <button id="closeTimerModal" type="button" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center" aria-label="타이머 닫기">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
       </div>
 
-      <!-- Timer Display -->
       <div class="p-5">
         <div class="text-center mb-4">
           <div id="timerClock" class="text-5xl font-extrabold tabular-nums tracking-tight text-[#2A1E17]">00:00</div>
@@ -283,13 +381,9 @@
             <span id="timerTargetBadge" class="px-2.5 py-0.5 rounded-full bg-[#FAF0E6] text-[#B86124] font-semibold">준비 중</span>
           </div>
         </div>
-
-        <!-- Progress Bar -->
         <div class="w-full h-2 bg-[#EFE8DD] rounded-full overflow-hidden mb-4">
           <div id="timerProgress" class="h-full bg-[#C0743B] transition-all duration-300" style="width: 0%"></div>
         </div>
-
-        <!-- Current Action Card -->
         <div class="rounded-xl bg-[#FAF7F2] border border-[#E6DACB] p-3.5 mb-4">
           <div class="flex items-center justify-between text-xs text-[#7C6859] mb-1">
             <span id="timerStepLabel" class="font-semibold text-[#C0743B]">준비 완료</span>
@@ -299,25 +393,64 @@
             원두를 담고 시작 버튼을 누른 뒤 안내에 맞춰 물을 부어주세요.
           </div>
         </div>
-
-        <!-- Step List -->
-        <div id="timerStepList" class="max-h-44 overflow-y-auto space-y-1.5 pr-1 mb-5 text-xs">
-          <!-- Rendered via JS -->
-        </div>
-
-        <!-- Controls -->
+        <div id="timerStepList" class="max-h-44 overflow-y-auto space-y-1.5 pr-1 mb-5 text-xs"></div>
         <div class="grid grid-cols-3 gap-2">
-          <button id="timerStartPauseBtn" type="button" class="col-span-2 py-2.5 px-4 rounded-xl bg-[#2A1E17] hover:bg-[#3F2E24] text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors">
-            <i data-lucide="play" class="w-4 h-4"></i>
-            <span>시작</span>
+          <button id="timerStartPauseBtn" type="button" class="col-span-2 py-2.5 px-4 rounded-xl bg-[#2A1E17] hover:bg-[#3F2E24] text-white font-bold text-sm flex items-center justify-center gap-2">
+            <i data-lucide="play" class="w-4 h-4"></i><span>시작</span>
           </button>
-          <button id="timerResetBtn" type="button" class="py-2.5 px-3 rounded-xl bg-[#F3ECE2] hover:bg-[#E7DCCD] text-[#4A372B] font-semibold text-sm flex items-center justify-center gap-1.5 transition-colors">
-            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
-            <span>리셋</span>
+          <button id="timerResetBtn" type="button" class="py-2.5 px-3 rounded-xl bg-[#F3ECE2] hover:bg-[#E7DCCD] text-[#4A372B] font-semibold text-sm flex items-center justify-center gap-1.5">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i><span>리셋</span>
           </button>
         </div>
       </div>
     </div>
+  </div>
+
+
+  <!-- Roastery Suggestion Modal -->
+  <div id="suggestModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-[#EAE2D7]">
+      <div class="px-5 py-4 bg-[#2A1E17] text-white flex items-center justify-between gap-2">
+        <div>
+          <span class="text-[11px] font-semibold text-[#E0B088]">동료 추천 코너</span>
+          <h3 class="text-base font-bold mt-0.5">내 최애 로스터리 제보하기</h3>
+        </div>
+        <button id="closeSuggestModal" type="button" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center" aria-label="제보 창 닫기">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="suggestForm" class="p-5 space-y-3.5 text-xs">
+        <div>
+          <label for="sugName" class="block font-bold text-[#2A1E17] mb-1">로스터리 이름 *</label>
+          <input id="sugName" type="text" required placeholder="예: 프릳츠 커피 컴퍼니" class="w-full px-3 py-2 rounded-xl border border-[#E2D6C6] bg-[#FAF7F2] focus:outline-none focus:ring-2 focus:ring-[#C0743B]/30" />
+        </div>
+        <div>
+          <label for="sugTag" class="block font-bold text-[#2A1E17] mb-1">추천 스타일 / 태그</label>
+          <input id="sugTag" type="text" placeholder="예: 고소한 블렌드 · 디카페인 맛집" class="w-full px-3 py-2 rounded-xl border border-[#E2D6C6] bg-[#FAF7F2] focus:outline-none focus:ring-2 focus:ring-[#C0743B]/30" />
+        </div>
+        <div>
+          <label for="sugDesc" class="block font-bold text-[#2A1E17] mb-1">추천 한 줄 평 *</label>
+          <textarea id="sugDesc" rows="2" required placeholder="예: 잘 되어가시나 블렌드 484로 내리면 진짜 고소해요!" class="w-full px-3 py-2 rounded-xl border border-[#E2D6C6] bg-[#FAF7F2] focus:outline-none focus:ring-2 focus:ring-[#C0743B]/30"></textarea>
+        </div>
+        <div>
+          <label for="sugUrl" class="block font-bold text-[#2A1E17] mb-1">웹사이트 / 스마트스토어 링크 (선택)</label>
+          <input id="sugUrl" type="url" placeholder="https://..." class="w-full px-3 py-2 rounded-xl border border-[#E2D6C6] bg-[#FAF7F2] focus:outline-none focus:ring-2 focus:ring-[#C0743B]/30" />
+        </div>
+        <div class="pt-1 flex gap-2">
+          <button type="submit" class="flex-1 py-2.5 px-4 rounded-xl bg-[#2A1E17] hover:bg-[#3F2E24] text-white font-bold transition-colors">
+            리스트에 추가 &amp; 제보 텍스트 복사
+          </button>
+        </div>
+        <p class="text-[11px] text-[#7C6859] leading-relaxed">
+          제보 내용이 클립보드에 자동 복사되니 담당자 메신저에 그대로 붙여넣어 보내주시면 전체 페이지에 정식 반영돼요!
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="coffeeToast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-full bg-[#2A1E17] text-white text-xs font-semibold shadow-lg">
+    완료되었습니다.
   </div>
 
   <script>
@@ -434,7 +567,7 @@
         badges: [
           { text: '🎛️ 맛 커스텀', tone: 'accent' },
           { text: '물 타기 없음', tone: 'neutral' },
-          { text: '밝은 갈색·보송', tone: 'roast' }
+          { text: '모든 원두 OK', tone: 'roast' }
         ],
         doseEasy: '수북이 2스푼',
         doseGram: '20g',
@@ -475,40 +608,225 @@
       }
     ];
 
-    const state = {
-      mode: 'easy', // 'easy' (저울 없음) | 'gram' (저울 있음)
-      activeFilter: 'all',
-      gearGuideOpen: true,
-      selectedVariants: {
-        'kasuya-46': 'sweet'
+    const GEAR_TIERS = [
+      {
+        tier: '1단계 · 완전 입문 (가장 가볍게 시작)',
+        desc: '최소 비용으로 탕비실·집에서 바로 핸드드립을 시작할 수 있는 필수 조합이에요.',
+        badgeStyle: 'bg-[#E6F4F1] text-[#17695A]',
+        items: [
+          {
+            category: '드리퍼 (브육공)',
+            name: '하리오 V60 02 플라스틱',
+            price: '약 6,800 ~ 9,500원',
+            desc: '가볍고 깨질 걱정 없고 열손실이 적어 초보자도 실패 없이 깔끔하게 추출할 수 있어요.',
+            url: 'https://www.coupang.com/vp/products/8409997318?itemId=24316014768&vendorItemId=3000191132&pickType=COU_PICK&q=v60&searchId=48feae4014220427&sourceType=search&rank=3&itemsCount=60&searchRank=3&traceId=mxet0ki1',
+            btn: '쿠팡에서 보기'
+          },
+          {
+            category: '종이필터',
+            name: '하리오 V60 02 (3인분) 기본 필터',
+            price: '약 4,000 ~ 5,000원대',
+            desc: '브육공 02 사이즈에 딱 맞는 기본 종이필터. 입문 시 가장 무난하게 쓰기 좋아요.',
+            url: 'https://www.coupang.com/vp/products/8409997318?itemId=24316014768&vendorItemId=3000191132&pickType=COU_PICK&q=v60&searchId=48feae4014220427&sourceType=search&rank=3&itemsCount=60&searchRank=3&traceId=mxet0ki1',
+            btn: '쿠팡에서 보기'
+          },
+          {
+            category: '드립포트',
+            name: '다이소 드립포트 (주둥이 얇은 주전자)',
+            price: '약 3,000 ~ 5,000원',
+            desc: '처음부터 비싼 전기포트 살 필요 없이, 끓인 물을 다이소 드립포트에 옮겨 부어 시작하면 충분해요!',
+            url: '',
+            btn: '오프라인 · 다이소몰 구매'
+          },
+          {
+            category: '가성비 자동 그라인더',
+            name: '홀츠클로츠 E80 (이팔공)',
+            price: '약 62,000 ~ 72,000원',
+            desc: '80단계 굵기 조절이 되는 입문용 전동 그라인더. 손으로 돌리기 귀찮을 때 가성비 최고!',
+            url: 'https://www.coupang.com/vp/products/8746487293?itemId=25422887987&vendorItemId=92416379933&pickType=COU_PICK&q=%ED%99%80%EC%B8%A0%ED%81%B4%EB%A1%9C%EC%B8%A0+e80+%EA%B7%B8%EB%9D%BC%EC%9D%B8%EB%8D%94&searchId=bcdec9b212328849&sourceType=search&rank=0&itemsCount=60&searchRank=0&traceId=mxet2hkk',
+            btn: '쿠팡에서 보기'
+          },
+          {
+            category: '여유 되면 추가 + 저울',
+            name: '아쿠바 커피저울',
+            price: '약 15,000원대',
+            desc: '0.1g 단위 측정 + 타이머 내장! 1만 원대 가성비로 레시피를 정확히 따라 할 수 있어요.',
+            url: 'https://www.coupang.com/vp/products/5618801229?itemId=14459559286&vendorItemId=80659073221&pickType=COU_PICK&q=%EC%95%84%EC%BF%A0%EB%B0%94&searchId=a0aea15f14486974&sourceType=search&rank=3&itemsCount=60&searchRank=3&traceId=mxet3cii',
+            btn: '쿠팡에서 보기'
+          },
+          {
+            category: '여유 되면 추가 + 서버',
+            name: '아케보노 트라이탄 서버',
+            price: '약 1~2만 원대',
+            desc: '유리 서버와 달리 깨질 위험이 적고 가벼우며, 주둥이가 넓어 세척이 편하고 젖병 소재로 안전해요.',
+            url: 'https://www.coupang.com/vp/products/8527320246?itemId=24690487631&vendorItemId=91700333661&q=%ED%8A%B8%EB%9D%BC%EC%9D%B4%ED%83%84+%EC%84%9C%EB%B2%84&searchId=d3240b6d7150791&sourceType=search&rank=1&itemsCount=60&searchRank=1&traceId=mxet47ns',
+            btn: '쿠팡에서 보기'
+          },
+          {
+            category: '여유 되면 추가 + 유리 서버',
+            name: '하리오 유리 서버 (450ml)',
+            price: '약 1~2만 원대',
+            desc: '눈금이 선명하게 표시되어 물 타기(희석) 양을 맞추거나 1~2잔 내려 마실 때 아주 편해요.',
+            url: 'https://www.coupang.com/vp/products/32790550?itemId=259165&vendorItemId=3000191211&pickType=COU_PICK&q=%ED%95%98%EB%A6%AC%EC%98%A4%20%EC%9C%A0%EB%A6%AC%EC%84%9C%EB%B2%84&searchId=949a19d6904019&sourceType=search&rank=1&itemsCount=60&searchRank=1&traceId=mxet62ad',
+            btn: '쿠팡에서 보기'
+          }
+        ]
       },
-      soundEnabled: true,
-      timer: {
-        recipeId: null,
-        elapsed: 0,
-        running: false,
-        intervalId: null,
-        lastTriggeredStep: -1
+      {
+        tier: '2단계 · 그 외 추천 (업그레이드 & 출장용)',
+        desc: '조금 더 편하게, 혹은 해외 출장·여행지에서도 맛있는 커피를 마시고 싶다면 추천!',
+        badgeStyle: 'bg-[#FDECE4] text-[#B84A1E]',
+        items: [
+          {
+            category: '침출식 드리퍼',
+            name: '하리오 스위치 (Hario Switch)',
+            price: '약 4~5만 원대',
+            desc: '스위치 버튼 하나로 침출(우려내기)과 여과를 자유롭게! 초보자도 일관된 맛을 뽑기 좋아요.',
+            url: 'https://www.coupang.com/vp/products/7240074748?itemId=18393661707&vendorItemId=85536666122&pickType=COU_PICK&q=%ED%95%98%EB%A6%AC%EC%98%A4%20%EC%8A%A4%EC%9C%84%EC%B9%98&searchId=c28343892935136&sourceType=search&rank=4&itemsCount=60&searchRank=4&traceId=mxet7ci8',
+            btn: '쿠팡에서 보기'
+          },
+          {
+            category: '무선 자동 그라인더',
+            name: '페모북 A2 (충전식)',
+            price: '알리 세일 시 10만 원 이하 가능!',
+            desc: 'USB-C 충전식 650g 초경량 무선 전동 그라인더! 알리 세일 때 잘 노리면 10만 원 이하로 득템 가능해요.',
+            url: 'https://www.femobook.com/products/a2-electric-coffee-grinder',
+            btn: '공식 제품 보기'
+          },
+          {
+            category: '수동 핸드밀',
+            name: '킨그라인더 K6 (KINGrinder K6)',
+            price: '알리 세일 시 10만 원 이하 가능!',
+            desc: '외부 다이얼 조절과 뛰어난 분쇄 균일도로 유명한 가성비 핸드밀. 알리 세일 때 10만 원 이하로 구매 가능!',
+            url: 'https://prod.danawa.com/info/?pcode=15235004',
+            btn: '다나와 가격비교'
+          },
+          {
+            category: '상단조절 핸드밀',
+            name: '홀츠클로츠 매버릭',
+            price: '약 10~11만 원대',
+            desc: '180단계 상단 조절식 휴대용 핸드밀. 깔끔한 디자인에 캠핑·출장용으로 인기 많아요.',
+            url: 'https://www.coupang.com/vp/products/8548308763?itemId=24754014137&vendorItemId=92360641739&pickType=COU_PICK&q=%ED%99%80%EC%B8%A0+%EB%A7%A4%EB%B2%84%EB%A6%AD&searchId=2f3c686712418043&sourceType=search&rank=0&itemsCount=60&searchRank=0&traceId=mxet9b9v',
+            btn: '쿠팡에서 보기'
+          }
+        ]
+      },
+      {
+        tier: '3단계 · 여유가 되고 즐긴다면 (홈카페 끝판왕)',
+        desc: '취향이 확실해졌다면 다양한 드리퍼와 감성·성능 끝판왕 장비로 업그레이드해 보세요!',
+        badgeStyle: 'bg-[#F4EAE0] text-[#7A4B2A]',
+        items: [
+          {
+            category: '드리퍼',
+            name: '오리가미 드리퍼 (S 사이즈)',
+            price: '약 4~5만 원대',
+            desc: '20개의 깊은 리브(물길)로 추출이 빠르고 화사한 향을 잘 살려줘요. 색감도 예뻐서 수집 욕구 자극!',
+            url: 'https://29cm.onelink.me/1080201211/nqra7edk',
+            btn: '29CM에서 보기'
+          },
+          {
+            category: '드리퍼',
+            name: '오레아 드리퍼 (Orea)',
+            price: '약 5~7만 원대',
+            desc: '스페셜티 브루잉 마니아들 사이에서 핫한 플랫바텀 드리퍼. 깔끔하고 선명한 단맛이 강점이에요.',
+            url: '',
+            btn: '플랫바텀 마니아 픽'
+          },
+          {
+            category: '드리퍼',
+            name: '칼리타 웨이브 (Kalita Wave)',
+            price: '약 3~5만 원대',
+            desc: '바닥이 평평한 구조로 물줄기가 흔들려도 고르게 추출되어 둥글고 달콤한 맛이 나요.',
+            url: '',
+            btn: '웨이브 전용 필터 사용'
+          },
+          {
+            category: '온도조절 전기포트',
+            name: '펠로우 스태그 전기주전자 (600ml)',
+            price: '29CM 확인',
+            desc: '홈카페 로망 1순위! 1℃ 온도 조절과 정교한 물줄기, 압도적인 디자인으로 만족도가 엄청 높아요.',
+            url: 'https://29cm.onelink.me/1080201211/ratrz7kw',
+            btn: '29CM에서 보기'
+          },
+          {
+            category: '전동 그라인더 끝판왕',
+            name: '펠로우 오드 2 그라인더 (Ode Gen 2)',
+            price: '29CM 확인',
+            desc: '핸드드립 전용 64mm 플랫버 전동 그라인더의 정석. 깔끔하고 선명한 향미를 뽑아주는 홈카페 종결템!',
+            url: 'https://29cm.onelink.me/1080201211/6ydp2mya',
+            btn: '29CM에서 보기'
+          }
+        ]
       }
+    ];
+
+    const ROASTERIES = [
+      { name: '언스페셜티 몰', cat: 'unspecialty', tag: '스페셜티 플랫폼 · 월픽', desc: '매달 검증된 국내·글로벌 로스터리 월픽과 다양한 원두를 한 번에 만나는 플랫폼.', url: 'https://unspecialty.com/' },
+      { name: '로스터릭', cat: 'smartstore', tag: '가성비 · 균형감', desc: '부담 없는 가격대의 중~중약배전 원두와 500g 데일리 라인업이 인기인 실속 로스터리.', url: 'https://smartstore.naver.com/rick' },
+      { name: '루비아커피', cat: 'smartstore', tag: '고소 · 중강배전', desc: '산미 부담 없는 고소하고 묵직한 중강~강배전 원두를 찾는 분들에게 강력 추천.', url: 'https://smartstore.naver.com/rubiacoffee' },
+      { name: '58미리커피로스터스', cat: 'smartstore', tag: '스페셜티 · 온라인 인기', desc: '홈카페 유저들 사이에서 꾸준히 입소문 난 깔끔한 스페셜티 원두 로스터리.', url: 'https://smartstore.naver.com/58coffee' },
+      { name: '모모스커피', cat: 'classic', tag: '부산 대표 · 월드 베스트', desc: '월드 바리스타 챔피언 배출 및 월드 베스트 100 커피숍 선정! 믿고 마시는 국내 대표 로스터리.', url: 'https://momos.co.kr/' },
+      { name: '빈브라더스', cat: 'classic', tag: '서울 대표 · 깔끔함', desc: '고소한 블렌드부터 화사한 싱글오리진까지 선택지가 깔끔한 대표 로스터리.', url: 'https://www.beanbrothers.co.kr/' },
+      { name: '로우키', cat: 'classic', tag: '서울 대표 · 스페셜티', desc: '깔끔하고 개성 있는 싱글오리진과 탄탄한 블렌드로 사랑받는 스페셜티 로스터리.', url: 'https://lowkeycoffee.com/' },
+      { name: '아이덴티티커피랩', cat: 'classic', tag: '연남·연희 · 언스페셜티', desc: '언스페셜티에서도 자주 소개되는 스페셜티 로스터리! 섬세하고 깔끔한 추출 퀄리티로 인기.', url: 'https://www.identity-coffeelab.co.kr/BRAND' },
+      { name: '센터커피', cat: 'classic', tag: '서울숲 · 하이엔드', desc: '화사한 약배전 싱글오리진과 게이샤 등 하이엔드 스페셜티 원두로 유명한 로스터리.', url: 'https://www.centercoffee.co.kr/' },
+      { name: '나무사이로', cat: 'classic', tag: '1세대 스페셜티 · 명가', desc: '국내 스페셜티 커피의 산실! 깊은 밸런스와 안정적인 로스팅으로 호불호 없이 사랑받는 곳.', url: 'https://namusairo.com/' },
+      { name: '먼스커피', cat: 'classic', tag: '부산 · 챔피언 로스터리', desc: '국내 대회 우승 바리스타가 이끄는 감각적인 스페셜티 로스터리.', url: 'https://brand.naver.com/monthcoffee' },
+      { name: '헤베커피', cat: 'classic', tag: '서울 · 데일리 & 디카페인', desc: '아시아·태평양 100대 카페 선정. 일상적인 홈브루용 블렌드와 디카페인 라인업이 탄탄해요.', url: 'https://brand.naver.com/hebecoffee' },
+      { name: '포멜로빈', cat: 'classic', tag: '서울 · 컨템포러리', desc: '현대적인 스페셜티 캐릭터에 한국적인 미감을 조화롭게 담아내는 서울 로스터리.', url: 'https://pomellowbean.com/' },
+      { name: '클라리멘토', cat: 'unspecialty', tag: '언스페셜티 월픽', desc: '코지·주시·블룸·이그조틱 4가지 톤으로 취향에 맞춰 고르기 좋은 스페셜티 로스터리.', url: 'https://unspecialty.com/' },
+      { name: '커피화 로스터스', cat: 'unspecialty', tag: '언스페셜티 · 디카페인 맛집', desc: '고요 블렌드 등 디카페인부터 싱글오리진까지 깔끔한 로스팅으로 인기.', url: 'https://unspecialty.com/' },
+      { name: '코스피어', cat: 'unspecialty', tag: '언스페셜티 입점', desc: '언스페셜티 몰에서 만나볼 수 있는 검증된 국내 스페셜티 로스터리.', url: 'https://unspecialty.com/' },
+      { name: '에어리', cat: 'unspecialty', tag: '언스페셜티 입점', desc: '화사하고 가벼운 클린컵 매력으로 사랑받는 언스페셜티 입점 로스터리.', url: 'https://unspecialty.com/' },
+      { name: '말릭커피', cat: 'unspecialty', tag: '언스페셜티 입점', desc: '개성 있는 싱글오리진과 탄탄한 로스팅 프로파일의 언스페셜티 입점 로스터리.', url: 'https://unspecialty.com/' }
+    ];
+
+    const YOUTUBERS = [
+      { name: '안스타 (Ahnstar)', handle: '@ahnstar_', tag: '트렌드 · 블라인드 테스트', desc: '커피 장비·원두 리뷰, 월드 챔피언 초대석, 블라인드 티어표까지 가장 재밌게 보는 채널.', url: 'https://www.youtube.com/@ahnstar_' },
+      { name: '남자커피 (Namja Coffee)', handle: '@namjacoffee', tag: '홈카페 · 장비 리뷰', desc: '입문자 눈높이에 맞춘 친절한 홈카페 장비 리뷰와 카페 투어, 실용 레시피가 가득해요.', url: 'https://www.youtube.com/@namjacoffee' },
+      { name: '용챔 (@yongcham)', handle: '@yongcham', tag: '쉬운 브루잉 레시피', desc: '하리오 V60, 스위치, 아이스 드립 등 집에서 바로 따라 하기 좋은 실전 추출 레시피 전문.', url: 'https://www.youtube.com/@yongcham' },
+      { name: '테츠 카스야 (Tetsu Kasuya)', handle: '@TetsuKasuya', tag: '월드 브루어스컵 챔피언', desc: '전설의 4:6 메소드 창시자! 과학적이고 흥미로운 최신 추출 이론과 레시피를 공개해요.', url: 'https://www.youtube.com/@TetsuKasuya' },
+      { name: '정인성의 커피생활', handle: 'LULL COFFEE', tag: '국룰 484 · 243 · 4666', desc: '우리 탕비실 기본 레시피의 원조! 누구나 실패 없이 맛있게 내리는 무편집 디테일 영상.', url: 'https://www.youtube.com/channel/UCKOPS30hZVdViQLq3UIcgzQ' }
+    ];
+
+    const ORIGINS = [
+      { id: 'kenya', name: '케냐', profile: '자몽·베리류 상큼한 산미와 묵직한 단맛', roast: '밝은 갈색 원두가 많음', recId: 'jung-4666', recName: '정인성 4666 (또는 카츠야 4:6)', tip: '산미가 부담스럽다면 카츠야 4:6 달달하게(1차 6바퀴)로 내려보세요!' },
+      { id: 'rwanda', name: '르완다', profile: '홍차·오렌지·달콤한 카라멜의 균형감', roast: '밝은~중간 갈색', recId: 'jung-4666', recName: '정인성 4666', tip: '화사하면서도 부드러워 4666으로 내리면 단맛이 예쁘게 살아나요.' },
+      { id: 'tanzania', name: '탄자니아', profile: '깔끔한 시트러스 산미와 깔끔한 바디감', roast: '중간~진한 갈색', recId: 'jung-484', recName: '정인성 484 (또는 4666)', tip: '진한 갈색이면 484로 고소하게, 밝은 갈색이면 4666으로 상큼하게!' },
+      { id: 'guatemala', name: '과테말라', profile: '호두·다크초콜릿·스모키한 고소함', roast: '진한 갈색·기름기', recId: 'jung-484', recName: '정인성 484 (기본 1인분)', tip: '정인성 484 영상에서 실제로 사용한 대표 산지! 실패 확률 0% 조합이에요.' },
+      { id: 'peru', name: '페루', profile: '견과류·밀크초콜릿·부드럽고 편안한 단맛', roast: '중간~진한 갈색', recId: 'jung-484', recName: '정인성 484 (2잔은 243)', tip: '호불호가 적은 데일리 원두라 동료들과 243으로 나눠 마시기 좋아요.' },
+      { id: 'vietnam', name: '베트남', profile: '묵직한 바디감, 진한 초콜릿·고소한 풍미', roast: '진한 갈색·기름기', recId: 'jung-484', recName: '정인성 484 (아이스 강추)', tip: '진하게 볶인 원두가 많아 서버에 얼음 듬뿍 넣고 484 아이스로 마시면 딱 좋아요.' },
+      { id: 'indonesia', name: '인도네시아', profile: '허브·스파이스·묵직하고 깊은 여운', roast: '진한 갈색·기름기', recId: 'jung-484', recName: '정인성 484', tip: '개성이 강한 산지라 484 추출 후 뜨거운 물을 넉넉히(서버 250선) 타면 부드러워요.' },
+      { id: 'timor', name: '동티모르', profile: '깔끔한 견과류·은은한 허브·마일드한 밸런스', roast: '중간~진한 갈색', recId: 'jung-484', recName: '정인성 484', tip: '자극적이지 않고 편안해서 아침 첫 잔으로 484 레시피와 찰떡이에요.' },
+      { id: 'laos', name: '라오스', profile: '고소한 견과·부드러운 초콜릿·깔끔한 끝맛', roast: '중간~진한 갈색', recId: 'jung-484', recName: '정인성 484 (2잔은 243)', tip: '볼라벤 고원 원두가 유명하며, 484나 243으로 깔끔하게 내리기 좋아요.' }
+    ];
+
+    const state = {
+      activeTab: 'recipes',
+      mode: 'easy',
+      activeFilter: 'all',
+      gearGuideOpen: false,
+      selectedVariants: { 'kasuya-46': 'sweet' },
+      quiz: { bean: 'dark', cups: '1', temp: 'hot' },
+      roasteryFilter: 'all',
+      roasterySearch: '',
+      selectedOrigin: 'kenya',
+      soundEnabled: true,
+      timer: { recipeId: null, elapsed: 0, running: false, intervalId: null, lastTriggeredStep: -1 }
     };
 
     function formatTime(sec) {
-      const m = Math.floor(sec / 60);
-      const s = sec % 60;
-      return `${m}:${String(s).padStart(2, '0')}`;
+      return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
     }
 
     function formatClock(sec) {
-      const m = Math.floor(sec / 60);
-      const s = sec % 60;
-      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
     }
 
     function getSteps(recipe) {
       if (recipe.variants) {
         const vId = state.selectedVariants[recipe.id];
-        const found = recipe.variants.find(v => v.id === vId) || recipe.variants[0];
-        return found.steps;
+        return (recipe.variants.find(v => v.id === vId) || recipe.variants[0]).steps;
       }
       return recipe.steps;
     }
@@ -519,6 +837,68 @@
       if (tone === 'accent') return 'bg-[#FDECE4] text-[#B84A1E] border-[#F7D2C1]';
       if (tone === 'ice') return 'bg-[#E6F4F1] text-[#17695A] border-[#C5E6DF]';
       return 'bg-[#F3F0EC] text-[#5C4D42] border-[#E3DCD4]';
+    }
+
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tabId}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.main-tab').forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.className = active
+          ? 'main-tab py-2 px-1 rounded-xl text-xs font-extrabold transition-all bg-[#2A1E17] text-white shadow-xs'
+          : 'main-tab py-2 px-1 rounded-xl text-xs font-bold transition-all bg-white text-[#6F5B4B] border border-[#E6DACB] hover:bg-[#F3ECE2]';
+      });
+
+      const doseWrap = document.getElementById('doseToggleWrap');
+      if (doseWrap) doseWrap.classList.toggle('invisible', tabId !== 'recipes');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderQuizResult() {
+      const box = document.getElementById('quizResultBox');
+      if (!box) return;
+      const { bean, cups, temp } = state.quiz;
+      let recId = 'jung-484';
+      let title = '정인성 484 (기본 1인분)';
+      let guide = '5바퀴 → 10바퀴 → 5바퀴 + 서버 250선까지 물 타기';
+      let reason = '가장 실패 없는 기본 공식! 고소하고 깔끔하게 떨어져요.';
+
+      if (cups === '2') {
+        recId = 'jung-243';
+        title = '정인성 243 (2인분 같이 마시기)';
+        guide = temp === 'ice'
+          ? '8바퀴 → 15바퀴 → 11바퀴 (물 안 타고 얼음 듬뿍!)'
+          : '8바퀴 → 15바퀴 → 11바퀴 + 서버 420선까지 물 타기';
+        reason = '원두 수북이 3스푼으로 2분 40초 만에 동료랑 2잔 완성!';
+      } else if (bean === 'light') {
+        recId = 'jung-4666';
+        title = '정인성 4666 (향긋한 원두용)';
+        guide = temp === 'ice'
+          ? '5바퀴 → 8바퀴 → 8바퀴 → 5바퀴 (얼음 위에 내리기)'
+          : '5바퀴 → 8바퀴 → 8바퀴 → 8바퀴 + 서버 270선까지 물 타기';
+        reason = '밝은 갈색 원두의 과일향과 단맛을 화사하게 살려줘요.';
+      } else if (temp === 'ice') {
+        recId = 'jung-484';
+        title = '정인성 484 (아이스 버전)';
+        guide = '서버에 얼음 듬뿍 + 5바퀴 → 10바퀴 → 5바퀴 (물 타기 없음!)';
+        reason = '추출 후 얼음만 잘 녹여서 얼음컵에 옮기면 깔끔한 아이스 완성!';
+      }
+
+      box.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+          <span class="text-[11px] font-bold text-[#9A4E1C]">오늘의 추천 레시피</span>
+          <button type="button" data-quiz-timer="${recId}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#2A1E17] hover:bg-[#3F2E24] text-white text-[11px] font-bold">
+            <i data-lucide="timer" class="w-3 h-3"></i>
+            바로 타이머
+          </button>
+        </div>
+        <div class="text-sm font-extrabold text-[#2A1E17]">${title}</div>
+        <div class="text-xs font-bold text-[#B86124] mt-0.5">${guide}</div>
+        <p class="text-[11px] text-[#5C4738] mt-1">${reason}</p>
+      `;
     }
 
     function renderRecipes() {
@@ -537,7 +917,7 @@
               const active = (state.selectedVariants[recipe.id] || recipe.variants[0].id) === v.id;
               return `
                 <button type="button" data-action="select-variant" data-recipe="${recipe.id}" data-variant="${v.id}"
-                  class="px-2.5 py-1 rounded-md text-[11px] font-semibold transition-colors border ${active ? 'bg-[#2A1E17] text-white border-[#2A1E17]' : 'bg-[#FAF7F2] text-[#6F5B4B] border-[#E4D9CB] hover:bg-[#EFE8DD]'}">
+                  class="px-2.5 py-1 rounded-md text-[11px] font-semibold border ${active ? 'bg-[#2A1E17] text-white border-[#2A1E17]' : 'bg-[#FAF7F2] text-[#6F5B4B] border-[#E4D9CB]'}">
                   ${v.label}
                 </button>
               `;
@@ -545,72 +925,34 @@
           </div>
         ` : '';
 
-        const stepsHtml = `
-          <div class="space-y-2.5 text-xs">
-            ${steps.map((st, idx) => {
-              const amountText = isEasy ? st.easy : st.gram;
-              const subText = isEasy ? `${st.note} · (${st.gram})` : st.note;
-              return `
-                <div class="step-item relative pl-7">
-                  <div class="step-line"></div>
-                  <span class="absolute left-0 top-0.5 w-5 h-5 rounded-full ${idx === 0 ? 'bg-[#C0743B]' : 'bg-[#2A1E17]'} text-white text-[10px] font-bold flex items-center justify-center">${idx + 1}</span>
-                  <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5">
-                    <span class="font-bold text-[#2A1E17]">${formatTime(st.sec)} · ${st.label}</span>
-                    <span class="font-bold text-[#B86124] shrink-0">${amountText}</span>
-                  </div>
-                  <p class="text-[11px] text-[#7C6859] mt-0.5">${subText}</p>
-                </div>
-              `;
-            }).join('')}
-          </div>
-        `;
-
         return `
-          <article class="bg-white rounded-2xl border border-[#EAE2D7] shadow-sm hover:shadow-md transition-shadow overflow-hidden flex flex-col">
-            <!-- Top YouTube Thumbnail -->
-            <button type="button" data-action="open-video" data-recipe="${recipe.id}" class="group relative w-full thumb-ratio bg-gradient-to-br from-[#3A281E] via-[#2A1E17] to-[#1A120D] overflow-hidden text-left block focus:outline-none">
+          <article class="bg-white rounded-2xl border border-[#EAE2D7] shadow-xs overflow-hidden flex flex-col">
+            <button type="button" data-action="open-video" data-recipe="${recipe.id}" class="group relative w-full thumb-ratio bg-gradient-to-br from-[#3A281E] via-[#2A1E17] to-[#1A120D] overflow-hidden text-left block">
               <img
                 src="https://i.ytimg.com/vi/${recipe.videoId}/maxresdefault.jpg"
                 onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://i.ytimg.com/vi/${recipe.videoId}/hqdefault.jpg';}else{this.style.display='none';}"
-                alt="${recipe.name} 유튜브 썸네일"
+                alt="${recipe.name} 썸네일"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               />
               <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
-
-              <!-- Play Button Overlay -->
               <div class="absolute inset-0 flex items-center justify-center">
-                <div class="w-12 h-12 rounded-full bg-black/65 group-hover:bg-[#CC0000] text-white flex items-center justify-center transition-all group-hover:scale-110 shadow-lg">
+                <div class="w-12 h-12 rounded-full bg-black/65 group-hover:bg-[#CC0000] text-white flex items-center justify-center transition-all shadow-lg">
                   <i data-lucide="play" class="w-5 h-5 fill-current ml-0.5"></i>
                 </div>
               </div>
-
-              <!-- Channel & Duration Badges -->
               <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2 text-white">
-                <span class="text-[11px] font-medium bg-black/55 px-2 py-0.5 rounded-md truncate">
-                  ${recipe.channel}
-                </span>
-                <span class="text-[11px] font-semibold bg-black/75 px-2 py-0.5 rounded-md tabular-nums shrink-0">
-                  ${recipe.duration}
-                </span>
+                <span class="text-[11px] font-medium bg-black/55 px-2 py-0.5 rounded-md truncate">${recipe.channel}</span>
+                <span class="text-[11px] font-semibold bg-black/75 px-2 py-0.5 rounded-md tabular-nums shrink-0">${recipe.duration}</span>
               </div>
             </button>
 
-            <!-- Card Body -->
             <div class="p-4 sm:p-5 flex-1 flex flex-col">
-              <!-- Badges -->
               <div class="flex flex-wrap gap-1.5 mb-2">
-                ${recipe.badges.map(b => `
-                  <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold border ${getBadgeStyle(b.tone)}">
-                    ${b.text}
-                  </span>
-                `).join('')}
+                ${recipe.badges.map(b => `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold border ${getBadgeStyle(b.tone)}">${b.text}</span>`).join('')}
               </div>
+              <h2 class="text-base sm:text-lg font-extrabold text-[#2A1E17]">${recipe.name}</h2>
+              <p class="text-xs text-[#7C6859] mt-0.5 mb-3">${recipe.subtitle}</p>
 
-              <!-- Title -->
-              <h2 class="text-lg font-extrabold text-[#2A1E17] leading-snug">${recipe.name}</h2>
-              <p class="text-xs text-[#7C6859] mt-0.5 mb-3.5">${recipe.subtitle}</p>
-
-              <!-- Quick Specs -->
               <div class="grid grid-cols-2 gap-2 p-2.5 rounded-xl bg-[#FAF7F2] border border-[#EFE8DD] mb-3.5 text-xs">
                 <div>
                   <span class="block text-[10px] font-semibold text-[#8A7565]">원두량</span>
@@ -620,47 +962,53 @@
                   <span class="block text-[10px] font-semibold text-[#8A7565]">소요 시간</span>
                   <span class="font-bold text-[#2A1E17]">${recipe.totalTimeLabel}</span>
                 </div>
-                <div class="col-span-2 pt-1.5 border-t border-[#EAE2D7] flex flex-wrap items-center justify-between gap-1 text-[11px]">
-                  <span class="text-[#6F5B4B]"><strong class="text-[#2A1E17]">물 요약:</strong> ${waterLabel}</span>
-                  <span class="text-[#7C6859]">${recipe.dripperNote}</span>
+                <div class="col-span-2 pt-1.5 border-t border-[#EAE2D7] text-[11px] text-[#6F5B4B]">
+                  <strong class="text-[#2A1E17]">물 요약:</strong> ${waterLabel}
                 </div>
               </div>
 
-              <!-- Recipe Steps -->
               <div class="mb-4">
-                <div class="flex items-center justify-between mb-2.5">
-                  <h3 class="text-xs font-extrabold uppercase tracking-wide text-[#6F4E37] flex items-center gap-1">
+                <div class="flex items-center justify-between mb-2">
+                  <h3 class="text-xs font-extrabold text-[#6F4E37] flex items-center gap-1">
                     <i data-lucide="droplets" class="w-3.5 h-3.5 text-[#C0743B]"></i>
                     물 붓는 순서
                   </h3>
-                  <span class="text-[11px] text-[#8A7565]">${isEasy ? '1바퀴 ≈ 8그람 · 물 타기는 서버 눈금' : '저울(g) 기준'}</span>
+                  <span class="text-[10px] text-[#8A7565]">${isEasy ? '1바퀴≈8그람 · 서버 눈금' : '저울(g) 기준'}</span>
                 </div>
                 ${variantToggleHtml}
-                ${stepsHtml}
+                <div class="space-y-2.5 text-xs">
+                  ${steps.map((st, idx) => `
+                    <div class="step-item relative pl-7">
+                      <div class="step-line"></div>
+                      <span class="absolute left-0 top-0.5 w-5 h-5 rounded-full ${idx === 0 ? 'bg-[#C0743B]' : 'bg-[#2A1E17]'} text-white text-[10px] font-bold flex items-center justify-center">${idx + 1}</span>
+                      <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5">
+                        <span class="font-bold text-[#2A1E17]">${formatTime(st.sec)} · ${st.label}</span>
+                        <span class="font-bold text-[#B86124]">${isEasy ? st.easy : st.gram}</span>
+                      </div>
+                      <p class="text-[11px] text-[#7C6859] mt-0.5">${isEasy ? `${st.note} · (${st.gram})` : st.note}</p>
+                    </div>
+                  `).join('')}
+                </div>
               </div>
 
-              <!-- Where to use (Best For) Box -->
               <div class="mt-auto rounded-xl bg-[#FDF8F1] border border-[#EEDCC8] p-3.5 mb-4">
-                <h3 class="text-xs font-extrabold text-[#9A4E1C] flex items-center gap-1.5 mb-2">
+                <h3 class="text-xs font-extrabold text-[#9A4E1C] flex items-center gap-1.5 mb-1.5">
                   <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
                   어디에 쓰면 좋을까?
                 </h3>
                 <ul class="space-y-1.5 text-xs text-[#4A372B] leading-relaxed">
                   <li><strong class="text-[#2A1E17]">원두 종류:</strong> ${recipe.bestFor.beans}</li>
                   <li><strong class="text-[#2A1E17]">추천 상황:</strong> ${recipe.bestFor.situation}</li>
-                  <li class="text-[11px] text-[#6F5B4B] pt-1 border-t border-[#F2E3D2]">
-                    <strong>아이스/꿀팁:</strong> ${recipe.bestFor.tip}
-                  </li>
+                  <li class="text-[11px] text-[#6F5B4B] pt-1 border-t border-[#F2E3D2]"><strong>아이스/꿀팁:</strong> ${recipe.bestFor.tip}</li>
                 </ul>
               </div>
 
-              <!-- Action Buttons -->
               <div class="grid grid-cols-5 gap-2">
-                <button type="button" data-action="open-timer" data-recipe="${recipe.id}" class="col-span-3 py-2.5 px-3 rounded-xl bg-[#2A1E17] hover:bg-[#3F2E24] text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-colors">
+                <button type="button" data-action="open-timer" data-recipe="${recipe.id}" class="col-span-3 py-2.5 px-3 rounded-xl bg-[#2A1E17] hover:bg-[#3F2E24] text-white text-xs font-bold flex items-center justify-center gap-1.5">
                   <i data-lucide="timer" class="w-3.5 h-3.5"></i>
                   따라하기 타이머
                 </button>
-                <a href="${recipe.url}" target="_blank" rel="noopener noreferrer" class="col-span-2 py-2.5 px-2.5 rounded-xl bg-[#F3ECE2] hover:bg-[#E7DCCD] text-[#4A372B] text-xs font-semibold flex items-center justify-center gap-1 transition-colors">
+                <a href="${recipe.url}" target="_blank" rel="noopener noreferrer" class="col-span-2 py-2.5 px-2.5 rounded-xl bg-[#F3ECE2] hover:bg-[#E7DCCD] text-[#4A372B] text-xs font-semibold flex items-center justify-center gap-1">
                   <i data-lucide="youtube" class="w-3.5 h-3.5 text-[#CC0000]"></i>
                   영상 보기
                 </a>
@@ -669,13 +1017,173 @@
           </article>
         `;
       }).join('');
+    }
 
-      if (window.lucide) {
-        window.lucide.createIcons();
+    function renderGearTiers() {
+      const container = document.getElementById('gearTierContainer');
+      if (!container) return;
+      container.innerHTML = GEAR_TIERS.map(group => `
+        <section class="bg-white rounded-2xl border border-[#EAE2D7] overflow-hidden">
+          <div class="px-4 sm:px-5 py-3.5 border-b border-[#EFE8DD] bg-[#FDFBF8] flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm sm:text-base font-extrabold text-[#2A1E17]">${group.tier}</h3>
+              <p class="text-[11px] text-[#7C6859] mt-0.5">${group.desc}</p>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${group.badgeStyle}">${group.items.length}종</span>
+          </div>
+          <div class="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${group.items.map(item => `
+              <div class="rounded-xl border border-[#EAE2D7] bg-[#FDFBF8] p-4 flex flex-col justify-between gap-3">
+                <div>
+                  <span class="text-[11px] font-bold text-[#9A4E1C]">${item.category}</span>
+                  <h4 class="text-sm font-extrabold text-[#2A1E17] mt-0.5">${item.name}</h4>
+                  <div class="text-xs font-bold text-[#B86124] mt-1">${item.price}</div>
+                  <p class="text-xs text-[#5C4738] leading-relaxed mt-2">${item.desc}</p>
+                </div>
+                ${item.url ? `
+                  <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-3 rounded-lg bg-[#2A1E17] hover:bg-[#3F2E24] text-white text-xs font-semibold flex items-center justify-center gap-1.5">
+                    <span>${item.btn}</span>
+                    <i data-lucide="external-link" class="w-3 h-3"></i>
+                  </a>
+                ` : `
+                  <div class="w-full py-2 px-3 rounded-lg bg-[#F3ECE2] text-[#6F5B4B] text-xs font-semibold text-center">
+                    ${item.btn}
+                  </div>
+                `}
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `).join('');
+    }
+
+    function getAllRoasteries() {
+      let custom = [];
+      try {
+        custom = JSON.parse(localStorage.getItem('kcoc_custom_roasteries_v1') || '[]');
+      } catch (e) {}
+      return [...custom, ...ROASTERIES];
+    }
+
+    function showCoffeeToast(msg) {
+      const t = document.getElementById('coffeeToast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2400);
+    }
+
+    function copyShareText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => fallbackCopyText(text));
+      } else {
+        fallbackCopyText(text);
       }
     }
 
-    // Audio Chime for Timer
+    function fallbackCopyText(text) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch (e) {}
+    }
+
+    function renderRoasteries() {
+      const grid = document.getElementById('roasteryGrid');
+      if (!grid) return;
+      const all = getAllRoasteries();
+      const countEl = document.getElementById('roasteryTotalCount');
+      if (countEl) countEl.textContent = all.length;
+      const q = state.roasterySearch.trim().toLowerCase();
+      const list = all.filter(r => {
+        if (state.roasteryFilter !== 'all' && r.cat !== state.roasteryFilter) return false;
+        if (!q) return true;
+        return `${r.name} ${r.tag} ${r.desc}`.toLowerCase().includes(q);
+      });
+
+      if (list.length === 0) {
+        grid.innerHTML = '<div class="col-span-full bg-white rounded-2xl border border-[#EAE2D7] p-8 text-center text-xs text-[#7C6859]">검색 결과가 없습니다.</div>';
+        return;
+      }
+
+      grid.innerHTML = list.map(r => `
+        <article class="bg-white rounded-2xl border border-[#EAE2D7] p-4 flex flex-col justify-between gap-3 hover:border-[#D4B89B] transition-colors">
+          <div>
+            <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FAF0E6] text-[#9A4E1C] mb-2">${r.tag}</span>
+            <h3 class="text-sm sm:text-base font-extrabold text-[#2A1E17]">${r.name}</h3>
+            <p class="text-xs text-[#5C4738] leading-relaxed mt-1.5">${r.desc}</p>
+          </div>
+          ${r.url ? `
+            <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[#F3ECE2] hover:bg-[#2A1E17] text-[#4A372B] hover:text-white text-xs font-bold transition-colors">
+              <span>원두 구경하기</span>
+              <i data-lucide="external-link" class="w-3 h-3"></i>
+            </a>
+          ` : `
+            <a href="https://search.naver.com/search.naver?query=${encodeURIComponent(r.name + ' 원두')}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[#F3ECE2] hover:bg-[#2A1E17] text-[#4A372B] hover:text-white text-xs font-bold transition-colors">
+              <span>네이버에서 보기</span>
+              <i data-lucide="search" class="w-3 h-3"></i>
+            </a>
+          `}
+        </article>
+      `).join('');
+    }
+
+    function renderYoutubers() {
+      const grid = document.getElementById('youtuberGrid');
+      if (!grid) return;
+      grid.innerHTML = YOUTUBERS.map(y => `
+        <a href="${y.url}" target="_blank" rel="noopener noreferrer" class="group rounded-xl border border-[#EAE2D7] bg-[#FDFBF8] hover:border-[#CC0000]/40 p-4 flex flex-col justify-between gap-2.5 transition-colors">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FDECE4] text-[#B84A1E]">${y.tag}</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5 text-[#9A8574] group-hover:text-[#CC0000]"></i>
+            </div>
+            <h3 class="text-sm font-extrabold text-[#2A1E17] group-hover:text-[#CC0000] transition-colors">${y.name}</h3>
+            <div class="text-[11px] text-[#8A7565]">${y.handle}</div>
+            <p class="text-xs text-[#5C4738] leading-relaxed mt-2">${y.desc}</p>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    function renderOrigins() {
+      const chipsEl = document.getElementById('originChips');
+      const detailEl = document.getElementById('originDetailBox');
+      if (!chipsEl || !detailEl) return;
+
+      chipsEl.innerHTML = ORIGINS.map(o => {
+        const active = o.id === state.selectedOrigin;
+        return `
+          <button type="button" data-origin="${o.id}" class="px-2.5 py-1 rounded-full text-xs font-semibold border transition-colors ${active ? 'bg-[#2A1E17] text-white border-[#2A1E17]' : 'bg-[#FAF7F2] text-[#5C4738] border-[#E4D9CB] hover:bg-[#EFE8DD]'}">
+            ${o.name}
+          </button>
+        `;
+      }).join('');
+
+      const cur = ORIGINS.find(o => o.id === state.selectedOrigin) || ORIGINS[0];
+      detailEl.innerHTML = `
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <span class="text-sm font-extrabold text-[#2A1E17]">${cur.name} 원두</span>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#F4EAE0] text-[#7A4B2A]">${cur.roast}</span>
+        </div>
+        <p class="text-[#4A372B]"><strong class="text-[#2A1E17]">전통 맛 특징:</strong> ${cur.profile}</p>
+        <p class="text-[#4A372B] mt-1"><strong class="text-[#2A1E17]">추천 레시피:</strong> <span class="font-bold text-[#B86124]">${cur.recName}</span></p>
+        <div class="mt-2 pt-2 border-t border-[#E6DACB] flex items-center justify-between gap-2">
+          <span class="text-[11px] text-[#6F5B4B]">${cur.tip}</span>
+          <button type="button" data-origin-timer="${cur.recId}" class="shrink-0 px-2.5 py-1 rounded-lg bg-[#2A1E17] hover:bg-[#3F2E24] text-white text-[11px] font-bold">
+            타이머
+          </button>
+        </div>
+      `;
+    }
+
+    // Audio & Modals
     function playChime() {
       if (!state.soundEnabled) return;
       try {
@@ -692,12 +1200,9 @@
         gain.connect(ctx.destination);
         osc.start();
         osc.stop(ctx.currentTime + 0.35);
-      } catch (e) {
-        // Ignore audio errors when blocked
-      }
+      } catch (e) {}
     }
 
-    // Video Modal Logic
     function openVideoModal(recipeId) {
       const recipe = RECIPES.find(r => r.id === recipeId);
       if (!recipe) return;
@@ -717,7 +1222,6 @@
       modal.classList.remove('flex');
     }
 
-    // Timer Modal Logic
     function stopTimerInterval() {
       if (state.timer.intervalId) {
         clearInterval(state.timer.intervalId);
@@ -735,17 +1239,12 @@
 
       document.getElementById('timerTitle').textContent = recipe.name;
       document.getElementById('timerClock').textContent = formatClock(elapsed);
-      document.getElementById('timerDoseBadge').textContent = isEasy
-        ? `원두 ${recipe.doseEasy}`
-        : `원두 ${recipe.doseGram}`;
+      document.getElementById('timerDoseBadge').textContent = isEasy ? `원두 ${recipe.doseEasy}` : `원두 ${recipe.doseGram}`;
 
       let currentIdx = -1;
       for (let i = 0; i < steps.length; i++) {
-        if (elapsed >= steps[i].sec) {
-          currentIdx = i;
-        }
+        if (elapsed >= steps[i].sec) currentIdx = i;
       }
-
       if (currentIdx !== state.timer.lastTriggeredStep && state.timer.running && currentIdx >= 0) {
         state.timer.lastTriggeredStep = currentIdx;
         playChime();
@@ -753,8 +1252,7 @@
 
       const nextStep = steps[currentIdx + 1];
       const currentStep = currentIdx >= 0 ? steps[currentIdx] : null;
-      const pct = Math.min(100, Math.round((elapsed / Math.max(1, recipe.totalSeconds)) * 100));
-      document.getElementById('timerProgress').style.width = `${pct}%`;
+      document.getElementById('timerProgress').style.width = `${Math.min(100, Math.round((elapsed / Math.max(1, recipe.totalSeconds)) * 100))}%`;
 
       if (!currentStep) {
         document.getElementById('timerTargetBadge').textContent = '준비 완료';
@@ -765,46 +1263,36 @@
         const amt = isEasy ? currentStep.easy : currentStep.gram;
         document.getElementById('timerTargetBadge').textContent = amt;
         document.getElementById('timerStepLabel').textContent = `${formatTime(currentStep.sec)} · ${currentStep.label}`;
-
         if (elapsed >= recipe.totalSeconds) {
           document.getElementById('timerNextCountdown').textContent = '추출 완료!';
           document.getElementById('timerStepAction').textContent = `${amt} — ${currentStep.note}`;
         } else if (nextStep) {
-          const remain = nextStep.sec - elapsed;
-          document.getElementById('timerNextCountdown').textContent = `다음 단계까지 ${remain}초`;
+          document.getElementById('timerNextCountdown').textContent = `다음 단계까지 ${nextStep.sec - elapsed}초`;
           document.getElementById('timerStepAction').textContent = `${amt} 붓기 (${currentStep.note})`;
         } else {
-          const remainEnd = Math.max(0, recipe.totalSeconds - elapsed);
-          document.getElementById('timerNextCountdown').textContent = `마무리까지 ${remainEnd}초`;
+          document.getElementById('timerNextCountdown').textContent = `마무리까지 ${Math.max(0, recipe.totalSeconds - elapsed)}초`;
           document.getElementById('timerStepAction').textContent = `${amt} (${currentStep.note})`;
         }
       }
 
-      const listEl = document.getElementById('timerStepList');
-      listEl.innerHTML = steps.map((st, idx) => {
+      document.getElementById('timerStepList').innerHTML = steps.map((st, idx) => {
         const isCurrent = idx === currentIdx;
         const isDone = idx < currentIdx || elapsed >= recipe.totalSeconds;
-        const amt = isEasy ? st.easy : st.gram;
         return `
           <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg border ${isCurrent ? 'bg-[#FDF4EA] border-[#D99B66] font-bold text-[#2A1E17]' : isDone ? 'bg-[#F6F3EE] border-transparent text-[#9A8B7E] line-through' : 'bg-white border-[#EFE8DD] text-[#5C4738]'}">
             <span class="shrink-0">${formatTime(st.sec)} · ${st.label}</span>
-            <span class="text-right">${amt}</span>
+            <span class="text-right">${isEasy ? st.easy : st.gram}</span>
           </div>
         `;
       }).join('');
 
       const startBtn = document.getElementById('timerStartPauseBtn');
-      if (state.timer.running) {
-        startBtn.innerHTML = '<i data-lucide="pause" class="w-4 h-4"></i><span>일시정지</span>';
-      } else if (elapsed > 0) {
-        startBtn.innerHTML = '<i data-lucide="play" class="w-4 h-4"></i><span>계속하기</span>';
-      } else {
-        startBtn.innerHTML = '<i data-lucide="play" class="w-4 h-4"></i><span>시작</span>';
-      }
-
-      if (window.lucide) {
-        window.lucide.createIcons();
-      }
+      startBtn.innerHTML = state.timer.running
+        ? '<i data-lucide="pause" class="w-4 h-4"></i><span>일시정지</span>'
+        : elapsed > 0
+          ? '<i data-lucide="play" class="w-4 h-4"></i><span>계속하기</span>'
+          : '<i data-lucide="play" class="w-4 h-4"></i><span>시작</span>';
+      if (window.lucide) window.lucide.createIcons();
     }
 
     function openTimerModal(recipeId) {
@@ -850,49 +1338,69 @@
       }
     }
 
-    function resetTimer() {
-      stopTimerInterval();
-      state.timer.elapsed = 0;
-      state.timer.lastTriggeredStep = -1;
-      updateTimerUI();
-    }
-
-    // Event Listeners
     document.addEventListener('DOMContentLoaded', () => {
+      renderQuizResult();
       renderRecipes();
+      renderGearTiers();
+      renderRoasteries();
+      renderYoutubers();
+      renderOrigins();
+      if (window.lucide) window.lucide.createIcons();
 
-      // Easy vs Gram mode switcher
+      // Main 4-Tab Bar
+      document.getElementById('mainTabBar').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-tab]');
+        if (btn) switchTab(btn.dataset.tab);
+      });
+
+      // Mode Toggle (Easy vs Gram)
       document.querySelectorAll('.mode-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           state.mode = btn.dataset.mode;
           document.querySelectorAll('.mode-btn').forEach(b => {
             const active = b.dataset.mode === state.mode;
             b.className = active
-              ? 'mode-btn px-2.5 py-1 text-xs font-semibold rounded-md transition-colors bg-[#2A1E17] text-white shadow-sm'
-              : 'mode-btn px-2.5 py-1 text-xs font-semibold rounded-md transition-colors text-[#6F5B4B] hover:text-[#2A1E17]';
+              ? 'mode-btn px-2.5 py-1 text-[11px] sm:text-xs font-semibold rounded-md transition-colors bg-[#2A1E17] text-white shadow-xs'
+              : 'mode-btn px-2.5 py-1 text-[11px] sm:text-xs font-semibold rounded-md transition-colors text-[#6F5B4B]';
           });
           document.getElementById('modeNotice').innerHTML = state.mode === 'easy'
-            ? '<i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#C0743B]"></i><span>현재 보기: <strong class="text-[#2A1E17]">저울 없이 바퀴 수(1바퀴≈8g)·스푼 기준</strong></span>'
+            ? '<i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#C0743B]"></i><span>현재 보기: <strong class="text-[#2A1E17]">바퀴 수(1바퀴≈8g) · 서버 눈금</strong></span>'
             : '<i data-lucide="scale" class="w-3.5 h-3.5 text-[#C0743B]"></i><span>현재 보기: <strong class="text-[#2A1E17]">저울(g) 기준</strong></span>';
           renderRecipes();
+          if (window.lucide) window.lucide.createIcons();
         });
       });
 
-      // Gear Guide collapse toggle
+      // Gear Guide collapse
       document.getElementById('toggleGearGuideBtn').addEventListener('click', () => {
         state.gearGuideOpen = !state.gearGuideOpen;
-        const body = document.getElementById('gearGuideBody');
-        const chevron = document.getElementById('gearGuideChevron');
-        if (state.gearGuideOpen) {
-          body.classList.remove('hidden');
-          chevron.style.transform = 'rotate(0deg)';
-        } else {
-          body.classList.add('hidden');
-          chevron.style.transform = 'rotate(180deg)';
-        }
+        document.getElementById('gearGuideBody').classList.toggle('hidden', !state.gearGuideOpen);
+        document.getElementById('gearGuideChevron').style.transform = state.gearGuideOpen ? 'rotate(0deg)' : 'rotate(180deg)';
       });
 
-      // Filter chips
+      // Quiz clicks
+      document.getElementById('quizSection').addEventListener('click', (e) => {
+        const qBtn = e.target.closest('button[data-q-key]');
+        if (qBtn) {
+          state.quiz[qBtn.dataset.qKey] = qBtn.dataset.qVal;
+          const group = qBtn.closest('[data-quiz-group]');
+          if (group) {
+            group.querySelectorAll('.quiz-btn').forEach(b => {
+              const active = b.dataset.qVal === state.quiz[qBtn.dataset.qKey];
+              b.className = active
+                ? 'quiz-btn px-3 py-1.5 rounded-lg font-semibold border bg-[#2A1E17] text-white border-[#2A1E17]'
+                : 'quiz-btn px-3 py-1.5 rounded-lg font-semibold border bg-[#FAF7F2] text-[#5C4738] border-[#E4D9CB]';
+            });
+          }
+          renderQuizResult();
+          if (window.lucide) window.lucide.createIcons();
+          return;
+        }
+        const qtBtn = e.target.closest('button[data-quiz-timer]');
+        if (qtBtn) openTimerModal(qtBtn.dataset.quizTimer);
+      });
+
+      // Recipe Filter
       document.getElementById('filterBar').addEventListener('click', (e) => {
         const chip = e.target.closest('.filter-chip');
         if (!chip) return;
@@ -900,61 +1408,117 @@
         document.querySelectorAll('.filter-chip').forEach(c => {
           const active = c.dataset.filter === state.activeFilter;
           c.className = active
-            ? 'filter-chip px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-[#2A1E17] text-white shadow-sm'
-            : 'filter-chip px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-white text-[#5C4738] border border-[#E2D6C6] hover:bg-[#F3ECE2]';
+            ? 'filter-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-[#2A1E17] text-white'
+            : 'filter-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-[#5C4738] border border-[#E2D6C6] hover:bg-[#F3ECE2]';
         });
         renderRecipes();
-      });
-
-      // Scroll to compare table
-      document.getElementById('openCompareBtn').addEventListener('click', () => {
-        const section = document.getElementById('compareSection');
-        if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-
-      // Delegated clicks on Recipe Grid
-      document.getElementById('recipeGrid').addEventListener('click', (e) => {
-        const btn = e.target.closest('button[data-action]');
-        if (!btn) return;
-        const action = btn.dataset.action;
-        const recipeId = btn.dataset.recipe;
-
-        if (action === 'open-video') {
-          openVideoModal(recipeId);
-        } else if (action === 'open-timer') {
-          openTimerModal(recipeId);
-        } else if (action === 'select-variant') {
-          state.selectedVariants[recipeId] = btn.dataset.variant;
-          renderRecipes();
-        }
-      });
-
-      // Video Modal events
-      document.getElementById('closeVideoModal').addEventListener('click', closeVideoModal);
-      document.getElementById('videoModal').addEventListener('click', (e) => {
-        if (e.target.id === 'videoModal') closeVideoModal();
-      });
-
-      // Timer Modal events
-      document.getElementById('closeTimerModal').addEventListener('click', closeTimerModal);
-      document.getElementById('timerModal').addEventListener('click', (e) => {
-        if (e.target.id === 'timerModal') closeTimerModal();
-      });
-      document.getElementById('timerStartPauseBtn').addEventListener('click', toggleTimer);
-      document.getElementById('timerResetBtn').addEventListener('click', resetTimer);
-      document.getElementById('toggleSoundBtn').addEventListener('click', () => {
-        state.soundEnabled = !state.soundEnabled;
-        const icon = document.getElementById('soundIcon');
-        icon.setAttribute('data-lucide', state.soundEnabled ? 'volume-2' : 'volume-x');
         if (window.lucide) window.lucide.createIcons();
       });
 
-      // Escape key closes modals
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          closeVideoModal();
-          closeTimerModal();
+      // Recipe Grid actions
+      document.getElementById('recipeGrid').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const { action, recipe, variant } = btn.dataset;
+        if (action === 'open-video') openVideoModal(recipe);
+        else if (action === 'open-timer') openTimerModal(recipe);
+        else if (action === 'select-variant') {
+          state.selectedVariants[recipe] = variant;
+          renderRecipes();
+          if (window.lucide) window.lucide.createIcons();
         }
+      });
+
+      // Roastery Filter & Search
+      document.getElementById('roasteryFilterBar').addEventListener('click', (e) => {
+        const chip = e.target.closest('.r-chip');
+        if (!chip) return;
+        state.roasteryFilter = chip.dataset.rFilter;
+        document.querySelectorAll('.r-chip').forEach(c => {
+          const active = c.dataset.rFilter === state.roasteryFilter;
+          c.className = active
+            ? 'r-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-[#2A1E17] text-white'
+            : 'r-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-[#5C4738] border border-[#E2D6C6]';
+        });
+        renderRoasteries();
+        if (window.lucide) window.lucide.createIcons();
+      });
+
+      document.getElementById('roasterySearchInput').addEventListener('input', (e) => {
+        state.roasterySearch = e.target.value;
+        renderRoasteries();
+        if (window.lucide) window.lucide.createIcons();
+      });
+
+      // Origins in Etc tab
+      document.getElementById('tab-etc').addEventListener('click', (e) => {
+        const oBtn = e.target.closest('button[data-origin]');
+        if (oBtn) {
+          state.selectedOrigin = oBtn.dataset.origin;
+          renderOrigins();
+          return;
+        }
+        const otBtn = e.target.closest('button[data-origin-timer]');
+        if (otBtn) openTimerModal(otBtn.dataset.originTimer);
+      });
+
+      // Modals
+      document.getElementById('closeVideoModal').addEventListener('click', closeVideoModal);
+      document.getElementById('videoModal').addEventListener('click', (e) => { if (e.target.id === 'videoModal') closeVideoModal(); });
+      document.getElementById('closeTimerModal').addEventListener('click', closeTimerModal);
+      document.getElementById('timerModal').addEventListener('click', (e) => { if (e.target.id === 'timerModal') closeTimerModal(); });
+      document.getElementById('timerStartPauseBtn').addEventListener('click', toggleTimer);
+      document.getElementById('timerResetBtn').addEventListener('click', () => {
+        stopTimerInterval();
+        state.timer.elapsed = 0;
+        state.timer.lastTriggeredStep = -1;
+        updateTimerUI();
+      });
+      document.getElementById('toggleSoundBtn').addEventListener('click', () => {
+        state.soundEnabled = !state.soundEnabled;
+        document.getElementById('soundIcon').setAttribute('data-lucide', state.soundEnabled ? 'volume-2' : 'volume-x');
+        if (window.lucide) window.lucide.createIcons();
+      });
+
+      // Roastery Suggestion Modal
+      const suggestModal = document.getElementById('suggestModal');
+      function closeSuggest() {
+        suggestModal.classList.add('hidden');
+        suggestModal.classList.remove('flex');
+      }
+      document.getElementById('openSuggestModalBtn').addEventListener('click', () => {
+        suggestModal.classList.remove('hidden');
+        suggestModal.classList.add('flex');
+      });
+      document.getElementById('closeSuggestModal').addEventListener('click', closeSuggest);
+      suggestModal.addEventListener('click', (e) => { if (e.target.id === 'suggestModal') closeSuggest(); });
+
+      document.getElementById('suggestForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('sugName').value.trim();
+        const tag = document.getElementById('sugTag').value.trim() || '동료 제보';
+        const desc = document.getElementById('sugDesc').value.trim();
+        const url = document.getElementById('sugUrl').value.trim();
+        if (!name || !desc) return;
+
+        const entry = { name, cat: 'classic', tag: `동료 제보 · ${tag}`, desc, url };
+        try {
+          const prev = JSON.parse(localStorage.getItem('kcoc_custom_roasteries_v1') || '[]');
+          prev.unshift(entry);
+          localStorage.setItem('kcoc_custom_roasteries_v1', JSON.stringify(prev));
+        } catch (err) {}
+
+        const shareStr = `[탕비실 로스터리 제보]\n- 이름: ${name}\n- 태그: ${tag}\n- 한줄평: ${desc}${url ? `\n- 링크: ${url}` : ''}`;
+        copyShareText(shareStr);
+        e.target.reset();
+        closeSuggest();
+        renderRoasteries();
+        if (window.lucide) window.lucide.createIcons();
+        showCoffeeToast('리스트에 추가되고 제보 내용이 복사되었어요!');
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') { closeVideoModal(); closeTimerModal(); }
       });
     });
   </script>
