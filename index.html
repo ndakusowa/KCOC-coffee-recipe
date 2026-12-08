@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>우리 회사 탕비실 핸드드립 레시피북</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --bg-cream: #FAF7F2;
+      --espresso: #2A1E17;
+      --roast: #6F4E37;
+      --caramel: #C0743B;
+      --card-border: #EAE2D7;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--espresso);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .thumb-ratio {
+      aspect-ratio: 16 / 9;
+    }
+
+    .step-line::before {
+      content: '';
+      position: absolute;
+      left: 9px;
+      top: 20px;
+      bottom: -8px;
+      width: 1.5px;
+      background-color: #E5D9CA;
+    }
+
+    .step-item:last-child .step-line::before {
+      display: none;
+    }
+
+    .soft-scroll::-webkit-scrollbar {
+      height: 6px;
+    }
+    .soft-scroll::-webkit-scrollbar-thumb {
+      background: #D8CBB9;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-[#FAF7F2]/95 backdrop-blur border-b border-[#EAE2D7]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-[#2A1E17] text-[#FAF7F2] flex items-center justify-center shrink-0 shadow-sm">
+          <i data-lucide="coffee" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-[#2A1E17] truncate">
+            탕비실 핸드드립 레시피북
+          </h1>
+          <p class="text-[11px] sm:text-xs text-[#7C6859] truncate">
+            저울·온도계 없어도 실패 없이 내리는 사내 커피 가이드
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Easy vs Scale Mode Toggle -->
+        <div class="inline-flex items-center bg-[#EFE8DD] p-0.5 rounded-lg border border-[#E2D6C6]" role="group" aria-label="계량 방식 선택">
+          <button type="button" data-mode="easy" class="mode-btn px-2.5 py-1 text-xs font-semibold rounded-md transition-colors bg-[#2A1E17] text-white shadow-sm">
+            저울 없음
+          </button>
+          <button type="button" data-mode="gram" class="mode-btn px-2.5 py-1 text-xs font-semibold rounded-md transition-colors text-[#6F5B4B]">
+            저울(g)
+          </button>
+        </div>
+        <button id="openCompareBtn" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-[#E2D6C6] text-[#4A372B] hover:bg-[#F3ECE2] transition-colors">
+          <i data-lucide="table-2" class="w-3.5 h-3.5"></i>
+          한눈에 비교
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-7">
+    <!-- Office Pantry Equipment Guide Banner -->
+    <section class="mb-6 bg-white rounded-2xl border border-[#EAE2D7] shadow-xs overflow-hidden">
+      <button id="toggleGearGuideBtn" type="button" class="w-full px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 text-left bg-[#FDFBF8] hover:bg-[#F7F1E8] transition-colors">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-7 h-7 rounded-lg bg-[#FDECE4] text-[#B84A1E] flex items-center justify-center shrink-0">
+            <i data-lucide="wrench" class="w-4 h-4"></i>
+          </span>
+          <div class="min-w-0">
+            <h2 class="text-xs sm:text-sm font-extrabold text-[#2A1E17]">우리 탕비실 장비로 쉽게 내리는 3가지 팁</h2>
+            <p class="text-[11px] text-[#7C6859] truncate">저울·온도계 없이 주둥이 얇은 주전자(1바퀴≈8g), 자동 그라인더, V60·칼리타·블루보틀로 OK!</p>
+          </div>
+        </div>
+        <span id="gearGuideChevron" class="text-[#7C6859] shrink-0 transition-transform">
+          <i data-lucide="chevron-up" class="w-4 h-4"></i>
+        </span>
+      </button>
+
+      <div id="gearGuideBody" class="px-4 sm:px-5 py-4 border-t border-[#EFE8DD] grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+        <div class="p-3 rounded-xl bg-[#FAF7F2] border border-[#EFE8DD]">
+          <div class="font-bold text-[#2A1E17] flex items-center gap-1.5 mb-1">
+            <i data-lucide="flame" class="w-3.5 h-3.5 text-[#C0743B]"></i>
+            물 끓이기 &amp; 주전자 (1바퀴 ≈ 8g)
+          </div>
+          <p class="text-[#5C4738] leading-relaxed">
+            물 끓여서 <strong>주둥이 가느다란 주전자에 옮겨 담고 30초~1분만 식히면</strong> 끝! 천천히 빙글 <strong>1바퀴 돌릴 때 약 8g</strong> 부어진다고 생각하세요.
+          </p>
+        </div>
+
+        <div class="p-3 rounded-xl bg-[#FAF7F2] border border-[#EFE8DD]">
+          <div class="font-bold text-[#2A1E17] flex items-center gap-1.5 mb-1">
+            <i data-lucide="cog" class="w-3.5 h-3.5 text-[#C0743B]"></i>
+            그라인더 선택
+          </div>
+          <p class="text-[#5C4738] leading-relaxed">
+            스댕 칼날 그라인더보다 <strong>자동 분쇄도 조절 그라인더</strong>를 쓰세요! 굵기는 <strong>중간~굵은 소금</strong> 정도가 무난합니다.
+          </p>
+        </div>
+
+        <div class="p-3 rounded-xl bg-[#FAF7F2] border border-[#EFE8DD]">
+          <div class="font-bold text-[#2A1E17] flex items-center gap-1.5 mb-1">
+            <i data-lucide="cup-soda" class="w-3.5 h-3.5 text-[#C0743B]"></i>
+            드리퍼 3종 &amp; 눈대중
+          </div>
+          <p class="text-[#5C4738] leading-relaxed">
+            <strong>V60 · 칼리타 · 블루보틀</strong> 셋 다 그대로 OK! 마지막 물 타기는 <strong>유리 서버 눈금</strong> 보고 맞추면 됩니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter Bar -->
+    <section class="mb-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div id="filterBar" class="flex flex-wrap items-center gap-2">
+        <button type="button" data-filter="all" class="filter-chip px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-[#2A1E17] text-white shadow-sm">
+          전체 (4)
+        </button>
+        <button type="button" data-filter="basic" class="filter-chip px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-white text-[#5C4738] border border-[#E2D6C6] hover:bg-[#F3ECE2]">
+          1인 기본 · 초보 추천
+        </button>
+        <button type="button" data-filter="two-cup" class="filter-chip px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-white text-[#5C4738] border border-[#E2D6C6] hover:bg-[#F3ECE2]">
+          2인분 같이 마시기
+        </button>
+        <button type="button" data-filter="fruity" class="filter-chip px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-white text-[#5C4738] border border-[#E2D6C6] hover:bg-[#F3ECE2]">
+          과일향 · 산미 원두
+        </button>
+      </div>
+
+      <div id="modeNotice" class="text-xs text-[#7C6859] flex items-center gap-1.5">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#C0743B]"></i>
+        <span>현재 보기: <strong class="text-[#2A1E17]">저울 없이 바퀴 수(1바퀴≈8g)·스푼 기준</strong></span>
+      </div>
+    </section>
+
+    <!-- Recipe Cards Grid (2-col on desktop for easy reading without crowding) -->
+    <section id="recipeGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+      <!-- Rendered via JS -->
+    </section>
+
+    <!-- Comparison Section -->
+    <section id="compareSection" class="mt-10 bg-white rounded-2xl border border-[#EAE2D7] shadow-sm overflow-hidden">
+      <div class="px-5 py-4 border-b border-[#EFE8DD] flex items-center justify-between gap-2 bg-[#FDFBF8]">
+        <div>
+          <h2 class="text-base font-bold text-[#2A1E17]">뭘로 내릴지 5초 만에 고르기</h2>
+          <p class="text-xs text-[#7C6859] mt-0.5">복잡한 건 빼고 상황별로 딱 골라보세요. 처음이라면 무조건 <strong>484</strong>부터!</p>
+        </div>
+        <span class="hidden sm:inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded-full bg-[#F3ECE2] text-[#6F4E37]">
+          <i data-lucide="coffee" class="w-3 h-3"></i>
+          탕비실 4종
+        </span>
+      </div>
+      <div class="overflow-x-auto soft-scroll">
+        <table class="w-full text-left border-collapse min-w-[620px]">
+          <thead>
+            <tr class="bg-[#FAF7F2] text-[11px] uppercase tracking-wider text-[#7C6859] border-b border-[#EFE8DD]">
+              <th class="py-3 px-4 font-semibold">레시피</th>
+              <th class="py-3 px-4 font-semibold">원두 종류 (색깔·느낌)</th>
+              <th class="py-3 px-4 font-semibold">붓는 바퀴 수 (1바퀴≈8g)</th>
+              <th class="py-3 px-4 font-semibold">언제 쓰면 좋을까?</th>
+              <th class="py-3 px-4 font-semibold">아이스로 마실 때</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#F1EAE0] text-xs sm:text-[13px] text-[#3E2D23]">
+            <tr class="hover:bg-[#FDFBF8] transition-colors">
+              <td class="py-3.5 px-4 font-bold text-[#2A1E17]">정인성 484 <span class="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-[#FDECE4] text-[#B84A1E]">기본</span></td>
+              <td class="py-3.5 px-4"><strong>진한 갈색 · 기름기 반들</strong><br/><span class="text-[11px] text-[#7C6859]">고소·초콜릿·견과류 원두</span></td>
+              <td class="py-3.5 px-4 font-medium">5 → 10 → 5바퀴<br/><span class="text-[11px] text-[#7C6859]">+ 130그람 · 서버 250선 (2분 40초)</span></td>
+              <td class="py-3.5 px-4">혼자 무난하고 고소하게 마실 때</td>
+              <td class="py-3.5 px-4 text-[#1E6B52] font-medium">물 안 타고 얼음 듬뿍 녹이기</td>
+            </tr>
+            <tr class="hover:bg-[#FDFBF8] transition-colors">
+              <td class="py-3.5 px-4 font-bold text-[#2A1E17]">정인성 243 <span class="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-[#E6F4F1] text-[#17695A]">2인분</span></td>
+              <td class="py-3.5 px-4"><strong>진한·밝은 갈색 모두 OK</strong><br/><span class="text-[11px] text-[#7C6859]">어떤 원두든 무난하게</span></td>
+              <td class="py-3.5 px-4 font-medium">8 → 15 → 11바퀴<br/><span class="text-[11px] text-[#7C6859]">+ 210그람 · 서버 420선 (2분 40초)</span></td>
+              <td class="py-3.5 px-4">동료랑 둘이 한 번에 2잔 내릴 때</td>
+              <td class="py-3.5 px-4 text-[#1E6B52] font-medium">물 안 타고 얼음 듬뿍 → 2잔 나누기</td>
+            </tr>
+            <tr class="hover:bg-[#FDFBF8] transition-colors">
+              <td class="py-3.5 px-4 font-bold text-[#2A1E17]">정인성 4666</td>
+              <td class="py-3.5 px-4"><strong>밝은 갈색 · 기름기 없이 보송</strong><br/><span class="text-[11px] text-[#7C6859]">과일향·꽃향·상큼한 원두</span></td>
+              <td class="py-3.5 px-4 font-medium">5 → 8 → 8 → 8바퀴<br/><span class="text-[11px] text-[#7C6859]">+ 90그람 · 서버 270선 (약 2분 30초)</span></td>
+              <td class="py-3.5 px-4">향긋·상큼한 원두 맛 살릴 때</td>
+              <td class="py-3.5 px-4 text-[#1E6B52] font-medium">마지막 3차만 5바퀴 붓고 얼음</td>
+            </tr>
+            <tr class="hover:bg-[#FDFBF8] transition-colors">
+              <td class="py-3.5 px-4 font-bold text-[#2A1E17]">카츠야 4:6</td>
+              <td class="py-3.5 px-4"><strong>밝은·진한 갈색 모두 OK</strong><br/><span class="text-[11px] text-[#7C6859]">단맛·산미 직접 조절용</span></td>
+              <td class="py-3.5 px-4 font-medium">6 → 9 → 8 → 8 → 8바퀴<br/><span class="text-[11px] text-[#7C6859]">물 타기 없음 (3분 30초)</span></td>
+              <td class="py-3.5 px-4">단맛·산미를 취향대로 조절할 때</td>
+              <td class="py-3.5 px-4 text-[#1E6B52] font-medium">얼음 먼저 넣고 매번 절반 바퀴</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-8 border-t border-[#EAE2D7] bg-[#F5EFE6]/60 py-5 px-4 text-center text-xs text-[#7C6859]">
+    <p>사내 탕비실 핸드드립 레시피북 · 썸네일을 누르면 원본 유튜브 영상을 바로 볼 수 있습니다.</p>
+  </footer>
+
+  <!-- YouTube Video Modal -->
+  <div id="videoModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl border border-[#EAE2D7]">
+      <div class="px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 border-b border-[#EFE8DD]">
+        <div class="min-w-0">
+          <h3 id="videoModalTitle" class="text-sm sm:text-base font-bold text-[#2A1E17] truncate">영상 제목</h3>
+          <p id="videoModalChannel" class="text-xs text-[#7C6859] truncate">채널명</p>
+        </div>
+        <button id="closeVideoModal" type="button" class="w-8 h-8 rounded-lg flex items-center justify-center text-[#6F5B4B] hover:bg-[#F3ECE2] transition-colors shrink-0" aria-label="영상 닫기">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="bg-black thumb-ratio w-full relative">
+        <iframe id="videoIframe" class="w-full h-full" src="" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="px-4 sm:px-5 py-3 bg-[#FAF7F2] flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span class="text-[#7C6859]">영상이 재생되지 않으면 유튜브 앱에서 직접 열어보세요.</span>
+        <a id="videoExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#CC0000] text-white font-semibold hover:bg-[#B00000] transition-colors">
+          <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          유튜브에서 열기
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Brew Timer Modal -->
+  <div id="timerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-[#EAE2D7]">
+      <!-- Timer Header -->
+      <div class="px-5 py-4 bg-[#2A1E17] text-white flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-[#E0B088]">실시간 따라하기 타이머</span>
+          <h3 id="timerTitle" class="text-base font-bold truncate mt-0.5">레시피 이름</h3>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="toggleSoundBtn" type="button" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors" title="알림음 켜기/끄기" aria-label="알림음 전환">
+            <i id="soundIcon" data-lucide="volume-2" class="w-4 h-4"></i>
+          </button>
+          <button id="closeTimerModal" type="button" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors" aria-label="타이머 닫기">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Timer Display -->
+      <div class="p-5">
+        <div class="text-center mb-4">
+          <div id="timerClock" class="text-5xl font-extrabold tabular-nums tracking-tight text-[#2A1E17]">00:00</div>
+          <div class="mt-2 flex flex-wrap items-center justify-center gap-2 text-xs text-[#7C6859]">
+            <span id="timerDoseBadge" class="px-2.5 py-0.5 rounded-full bg-[#F3ECE2] text-[#6F4E37] font-semibold">원두 2스푼</span>
+            <span id="timerTargetBadge" class="px-2.5 py-0.5 rounded-full bg-[#FAF0E6] text-[#B86124] font-semibold">준비 중</span>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-2 bg-[#EFE8DD] rounded-full overflow-hidden mb-4">
+          <div id="timerProgress" class="h-full bg-[#C0743B] transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <!-- Current Action Card -->
+        <div class="rounded-xl bg-[#FAF7F2] border border-[#E6DACB] p-3.5 mb-4">
+          <div class="flex items-center justify-between text-xs text-[#7C6859] mb-1">
+            <span id="timerStepLabel" class="font-semibold text-[#C0743B]">준비 완료</span>
+            <span id="timerNextCountdown" class="font-medium tabular-nums">시작을 눌러주세요</span>
+          </div>
+          <div id="timerStepAction" class="text-sm font-bold text-[#2A1E17]">
+            원두를 담고 시작 버튼을 누른 뒤 안내에 맞춰 물을 부어주세요.
+          </div>
+        </div>
+
+        <!-- Step List -->
+        <div id="timerStepList" class="max-h-44 overflow-y-auto space-y-1.5 pr-1 mb-5 text-xs">
+          <!-- Rendered via JS -->
+        </div>
+
+        <!-- Controls -->
+        <div class="grid grid-cols-3 gap-2">
+          <button id="timerStartPauseBtn" type="button" class="col-span-2 py-2.5 px-4 rounded-xl bg-[#2A1E17] hover:bg-[#3F2E24] text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors">
+            <i data-lucide="play" class="w-4 h-4"></i>
+            <span>시작</span>
+          </button>
+          <button id="timerResetBtn" type="button" class="py-2.5 px-3 rounded-xl bg-[#F3ECE2] hover:bg-[#E7DCCD] text-[#4A372B] font-semibold text-sm flex items-center justify-center gap-1.5 transition-colors">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            <span>리셋</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const RECIPES = [
+      {
+        id: 'jung-484',
+        name: '정인성 484 (기본 1인분)',
+        subtitle: '처음이라면 무조건 이거! 3번 붓고 물 타면 끝',
+        videoId: 'bVh1yP9imQk',
+        url: 'https://www.youtube.com/watch?v=bVh1yP9imQk',
+        channel: '정인성의 커피생활',
+        duration: '07:06',
+        filters: ['all', 'basic'],
+        badges: [
+          { text: '⭐ 탕비실 기본', tone: 'accent' },
+          { text: '1인분', tone: 'neutral' },
+          { text: '진한 갈색·기름기', tone: 'roast' }
+        ],
+        doseEasy: '수북이 2스푼',
+        doseGram: '20g',
+        waterEasy: '5바퀴 → 10바퀴 → 5바퀴 + 130그람 (서버 250선)',
+        waterGram: '160g 추출 + 120~140g 희석',
+        dripperNote: 'V60 · 칼리타 · 블루보틀 모두 OK',
+        totalSeconds: 160,
+        totalTimeLabel: '2분 40초',
+        steps: [
+          { sec: 0, label: '뜸들이기', easy: '천천히 5바퀴 (원두 푹 적시기)', gram: '+40g (누적 40g)', note: '1분 기다리기' },
+          { sec: 60, label: '1차 붓기', easy: '천천히 10바퀴', gram: '+80g (누적 120g)', note: '1분 기다리기' },
+          { sec: 120, label: '2차 붓기', easy: '천천히 5바퀴', gram: '+40g (누적 160g)', note: '2분 40초에 드리퍼 빼기' },
+          { sec: 160, label: '물 타서 완성', easy: '서버 눈금 250선까지 물 붓기 (+130그람)', gram: '물 120~140g 희석', note: '커피포트 물로 눈금 맞추면 끝!' }
+        ],
+        bestFor: {
+          beans: '진한 갈색이거나 표면에 기름기가 반들반들 보이는 원두 (고소·초콜릿·견과류 맛)',
+          situation: '처음 핸드드립 해볼 때, 바쁜 아침에 실패 없이 맛있는 한 잔을 뽑고 싶을 때',
+          tip: '아이스는 물 타지 말고 서버에 얼음을 듬뿍 넣은 뒤 그대로 내려서 얼음을 녹여 마시면 딱 좋습니다.'
+        }
+      },
+      {
+        id: 'jung-243',
+        name: '정인성 243 (2인분 같이 마시기)',
+        subtitle: '484랑 시간은 똑같이! 동료랑 한 번에 2잔 뽑기',
+        videoId: 'OzSZU_psTxY',
+        url: 'https://www.youtube.com/watch?v=OzSZU_psTxY',
+        channel: '정인성의 커피생활',
+        duration: '05:17',
+        filters: ['all', 'two-cup', 'basic'],
+        badges: [
+          { text: '👥 2인분 추천', tone: 'ice' },
+          { text: '드리퍼 무관', tone: 'neutral' },
+          { text: '2분 40초 컷', tone: 'roast' }
+        ],
+        doseEasy: '수북이 3스푼',
+        doseGram: '30g',
+        waterEasy: '8바퀴 → 15바퀴 → 11바퀴 + 210그람 (서버 420선)',
+        waterGram: '270g 추출 + 210g 희석',
+        dripperNote: 'V60 · 칼리타 · 블루보틀 모두 OK',
+        totalSeconds: 160,
+        totalTimeLabel: '2분 40초',
+        steps: [
+          { sec: 0, label: '뜸들이기', easy: '천천히 7~8바퀴 (원두 푹 적시기)', gram: '+60g (누적 60g)', note: '1분 기다리기' },
+          { sec: 60, label: '1차 붓기', easy: '천천히 15바퀴 (5바퀴씩 3번)', gram: '+120g (누적 180g)', note: '1분 기다리기' },
+          { sec: 120, label: '2차 붓기', easy: '천천히 11바퀴', gram: '+90g (누적 270g)', note: '2분 40초에 드리퍼 빼기' },
+          { sec: 160, label: '물 타서 2잔 나누기', easy: '서버 눈금 420선까지 물 붓기 (+210그람)', gram: '물 210g 희석', note: '커피포트 물로 맞춘 뒤 2잔 나누기!' }
+        ],
+        bestFor: {
+          beans: '진한 갈색(고소한 원두)부터 밝은 갈색(상큼한 원두)까지 가리지 않고 모두 잘 어울림',
+          situation: '동료랑 같이 커피 내릴 때, 1인분씩 두 번 내리기 귀찮을 때',
+          tip: '아이스 2잔은 물 섞지 말고 서버에 얼음을 듬뿍 채워 내린 뒤 얼음컵 2개에 나눠 담으면 끝!'
+        }
+      },
+      {
+        id: 'jung-4666',
+        name: '정인성 4666 (향긋한 원두용)',
+        subtitle: '30초마다 똑같이 3번! 과일향·단맛 살리는 레시피',
+        videoId: 'ewGLBdY6KOo',
+        url: 'https://www.youtube.com/watch?v=ewGLBdY6KOo',
+        channel: '정인성의 커피생활',
+        duration: '08:13',
+        filters: ['all', 'fruity'],
+        badges: [
+          { text: '🫐 과일향·화사', tone: 'light' },
+          { text: '1인분', tone: 'neutral' },
+          { text: '밝은 갈색·보송', tone: 'roast' }
+        ],
+        doseEasy: '수북이 2스푼',
+        doseGram: '20g',
+        waterEasy: '5바퀴 → 8바퀴 → 8바퀴 → 8바퀴 + 90그람 (서버 270선)',
+        waterGram: '220g 추출 + 80~100g 희석',
+        dripperNote: 'V60 · 칼리타 · 블루보틀 모두 OK',
+        totalSeconds: 150,
+        totalTimeLabel: '약 2분 30초',
+        steps: [
+          { sec: 0, label: '뜸들이기', easy: '천천히 5바퀴 (원두 적시기)', gram: '+40g (누적 40g)', note: '30초 기다리기' },
+          { sec: 30, label: '1차 붓기', easy: '천천히 7~8바퀴', gram: '+60g (누적 100g)', note: '30초 뒤 다음 붓기' },
+          { sec: 60, label: '2차 붓기', easy: '천천히 7~8바퀴', gram: '+60g (누적 160g)', note: '30초 뒤 다음 붓기' },
+          { sec: 90, label: '3차 붓기', easy: '천천히 7~8바퀴 (가운데로)', gram: '+60g (누적 220g)', note: '물 다 빠지면 종료' },
+          { sec: 150, label: '물 타서 완성', easy: '서버 눈금 270선까지 물 붓기 (+90그람)', gram: '물 80~100g 희석', note: '커피포트 물로 눈금 맞추면 끝!' }
+        ],
+        bestFor: {
+          beans: '밝은 갈색이고 표면에 기름기 없이 보송보송한 원두 (에티오피아 등 과일향·꽃향·상큼한 맛)',
+          situation: '484로 내렸는데 좀 심심할 때, 스페셜티 원두의 향과 단맛을 더 잘 느끼고 싶을 때',
+          tip: '아이스로 마실 땐 묽어지지 않게 마지막 3차 붓기만 5바퀴(40g)로 줄여서 얼음에 내리면 맛있어요.'
+        }
+      },
+      {
+        id: 'kasuya-46',
+        name: '카츠야 4:6 (내 취향 맛 조절)',
+        subtitle: '조금 익숙해졌다면! 단맛·산미를 내 맘대로 조절',
+        videoId: 'ewqza63GXh0',
+        url: 'https://www.youtube.com/watch?v=ewqza63GXh0',
+        channel: '안스타 (테츠 카스야)',
+        duration: '13:34',
+        filters: ['all', 'fruity'],
+        badges: [
+          { text: '🎛️ 맛 커스텀', tone: 'accent' },
+          { text: '물 타기 없음', tone: 'neutral' },
+          { text: '밝은 갈색·보송', tone: 'roast' }
+        ],
+        doseEasy: '수북이 2스푼',
+        doseGram: '20g',
+        waterEasy: '6바퀴 → 9바퀴 → 8바퀴 → 8바퀴 → 8바퀴 (물 타기 없음)',
+        waterGram: '총 300g (5회 분할)',
+        dripperNote: 'V60 추천 (칼리타·블보도 OK)',
+        totalSeconds: 210,
+        totalTimeLabel: '3분 30초',
+        variants: [
+          {
+            id: 'sweet',
+            label: '달달하게 (1차 적게)',
+            steps: [
+              { sec: 0, label: '1차 (맛 결정)', easy: '천천히 6바퀴', gram: '+50g (누적 50g)', note: '적게 부으면 단맛↑' },
+              { sec: 45, label: '2차 (맛 결정)', easy: '천천히 9바퀴', gram: '+70g (누적 120g)', note: '물 다 빠진 뒤 붓기' },
+              { sec: 90, label: '3차 (농도)', easy: '천천히 7~8바퀴', gram: '+60g (누적 180g)', note: '물 다 빠진 뒤 붓기' },
+              { sec: 135, label: '4차 (농도)', easy: '천천히 7~8바퀴', gram: '+60g (누적 240g)', note: '물 다 빠진 뒤 붓기' },
+              { sec: 180, label: '5차 (마무리)', easy: '천천히 7~8바퀴', gram: '+60g (누적 300g)', note: '3분 30초 전후 완성' }
+            ]
+          },
+          {
+            id: 'acidic',
+            label: '상큼하게 (1차 많게)',
+            steps: [
+              { sec: 0, label: '1차 (맛 결정)', easy: '천천히 9바퀴', gram: '+70g (누적 70g)', note: '많게 부으면 산미↑' },
+              { sec: 45, label: '2차 (맛 결정)', easy: '천천히 6바퀴', gram: '+50g (누적 120g)', note: '물 다 빠진 뒤 붓기' },
+              { sec: 90, label: '3차 (농도)', easy: '천천히 7~8바퀴', gram: '+60g (누적 180g)', note: '물 다 빠진 뒤 붓기' },
+              { sec: 135, label: '4차 (농도)', easy: '천천히 7~8바퀴', gram: '+60g (누적 240g)', note: '물 다 빠진 뒤 붓기' },
+              { sec: 180, label: '5차 (마무리)', easy: '천천히 7~8바퀴', gram: '+60g (누적 300g)', note: '3분 30초 전후 완성' }
+            ]
+          }
+        ],
+        bestFor: {
+          beans: '밝은 갈색·진한 갈색 상관없이 어떤 원두든 내 입맛대로 조절 가능',
+          situation: '따로 물 타기 없이 천천히 5번 부어 깔끔하고 달콤한 여운을 즐기고 싶을 때',
+          tip: '45초마다 물이 다 빠진 뒤 다음 물을 부으세요. 아이스는 얼음을 먼저 넣고 매번 절반 바퀴(3~4바퀴)만!'
+        }
+      }
+    ];
+
+    const state = {
+      mode: 'easy', // 'easy' (저울 없음) | 'gram' (저울 있음)
+      activeFilter: 'all',
+      gearGuideOpen: true,
+      selectedVariants: {
+        'kasuya-46': 'sweet'
+      },
+      soundEnabled: true,
+      timer: {
+        recipeId: null,
+        elapsed: 0,
+        running: false,
+        intervalId: null,
+        lastTriggeredStep: -1
+      }
+    };
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${m}:${String(s).padStart(2, '0')}`;
+    }
+
+    function formatClock(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function getSteps(recipe) {
+      if (recipe.variants) {
+        const vId = state.selectedVariants[recipe.id];
+        const found = recipe.variants.find(v => v.id === vId) || recipe.variants[0];
+        return found.steps;
+      }
+      return recipe.steps;
+    }
+
+    function getBadgeStyle(tone) {
+      if (tone === 'roast') return 'bg-[#F4EAE0] text-[#7A4B2A] border-[#E6D4C2]';
+      if (tone === 'light') return 'bg-[#FEF3C7] text-[#92400E] border-[#FDE68A]';
+      if (tone === 'accent') return 'bg-[#FDECE4] text-[#B84A1E] border-[#F7D2C1]';
+      if (tone === 'ice') return 'bg-[#E6F4F1] text-[#17695A] border-[#C5E6DF]';
+      return 'bg-[#F3F0EC] text-[#5C4D42] border-[#E3DCD4]';
+    }
+
+    function renderRecipes() {
+      const grid = document.getElementById('recipeGrid');
+      const filtered = RECIPES.filter(r => r.filters.includes(state.activeFilter));
+      const isEasy = state.mode === 'easy';
+
+      grid.innerHTML = filtered.map(recipe => {
+        const steps = getSteps(recipe);
+        const doseLabel = isEasy ? `${recipe.doseEasy} (${recipe.doseGram})` : `${recipe.doseGram} (${recipe.doseEasy})`;
+        const waterLabel = isEasy ? recipe.waterEasy : recipe.waterGram;
+
+        const variantToggleHtml = recipe.variants ? `
+          <div class="flex flex-wrap gap-1.5 mb-3">
+            ${recipe.variants.map(v => {
+              const active = (state.selectedVariants[recipe.id] || recipe.variants[0].id) === v.id;
+              return `
+                <button type="button" data-action="select-variant" data-recipe="${recipe.id}" data-variant="${v.id}"
+                  class="px-2.5 py-1 rounded-md text-[11px] font-semibold transition-colors border ${active ? 'bg-[#2A1E17] text-white border-[#2A1E17]' : 'bg-[#FAF7F2] text-[#6F5B4B] border-[#E4D9CB] hover:bg-[#EFE8DD]'}">
+                  ${v.label}
+                </button>
+              `;
+            }).join('')}
+          </div>
+        ` : '';
+
+        const stepsHtml = `
+          <div class="space-y-2.5 text-xs">
+            ${steps.map((st, idx) => {
+              const amountText = isEasy ? st.easy : st.gram;
+              const subText = isEasy ? `${st.note} · (${st.gram})` : st.note;
+              return `
+                <div class="step-item relative pl-7">
+                  <div class="step-line"></div>
+                  <span class="absolute left-0 top-0.5 w-5 h-5 rounded-full ${idx === 0 ? 'bg-[#C0743B]' : 'bg-[#2A1E17]'} text-white text-[10px] font-bold flex items-center justify-center">${idx + 1}</span>
+                  <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5">
+                    <span class="font-bold text-[#2A1E17]">${formatTime(st.sec)} · ${st.label}</span>
+                    <span class="font-bold text-[#B86124] shrink-0">${amountText}</span>
+                  </div>
+                  <p class="text-[11px] text-[#7C6859] mt-0.5">${subText}</p>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+
+        return `
+          <article class="bg-white rounded-2xl border border-[#EAE2D7] shadow-sm hover:shadow-md transition-shadow overflow-hidden flex flex-col">
+            <!-- Top YouTube Thumbnail -->
+            <button type="button" data-action="open-video" data-recipe="${recipe.id}" class="group relative w-full thumb-ratio bg-gradient-to-br from-[#3A281E] via-[#2A1E17] to-[#1A120D] overflow-hidden text-left block focus:outline-none">
+              <img
+                src="https://i.ytimg.com/vi/${recipe.videoId}/maxresdefault.jpg"
+                onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://i.ytimg.com/vi/${recipe.videoId}/hqdefault.jpg';}else{this.style.display='none';}"
+                alt="${recipe.name} 유튜브 썸네일"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
+
+              <!-- Play Button Overlay -->
+              <div class="absolute inset-0 flex items-center justify-center">
+                <div class="w-12 h-12 rounded-full bg-black/65 group-hover:bg-[#CC0000] text-white flex items-center justify-center transition-all group-hover:scale-110 shadow-lg">
+                  <i data-lucide="play" class="w-5 h-5 fill-current ml-0.5"></i>
+                </div>
+              </div>
+
+              <!-- Channel & Duration Badges -->
+              <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2 text-white">
+                <span class="text-[11px] font-medium bg-black/55 px-2 py-0.5 rounded-md truncate">
+                  ${recipe.channel}
+                </span>
+                <span class="text-[11px] font-semibold bg-black/75 px-2 py-0.5 rounded-md tabular-nums shrink-0">
+                  ${recipe.duration}
+                </span>
+              </div>
+            </button>
+
+            <!-- Card Body -->
+            <div class="p-4 sm:p-5 flex-1 flex flex-col">
+              <!-- Badges -->
+              <div class="flex flex-wrap gap-1.5 mb-2">
+                ${recipe.badges.map(b => `
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold border ${getBadgeStyle(b.tone)}">
+                    ${b.text}
+                  </span>
+                `).join('')}
+              </div>
+
+              <!-- Title -->
+              <h2 class="text-lg font-extrabold text-[#2A1E17] leading-snug">${recipe.name}</h2>
+              <p class="text-xs text-[#7C6859] mt-0.5 mb-3.5">${recipe.subtitle}</p>
+
+              <!-- Quick Specs -->
+              <div class="grid grid-cols-2 gap-2 p-2.5 rounded-xl bg-[#FAF7F2] border border-[#EFE8DD] mb-3.5 text-xs">
+                <div>
+                  <span class="block text-[10px] font-semibold text-[#8A7565]">원두량</span>
+                  <span class="font-bold text-[#2A1E17]">${doseLabel}</span>
+                </div>
+                <div>
+                  <span class="block text-[10px] font-semibold text-[#8A7565]">소요 시간</span>
+                  <span class="font-bold text-[#2A1E17]">${recipe.totalTimeLabel}</span>
+                </div>
+                <div class="col-span-2 pt-1.5 border-t border-[#EAE2D7] flex flex-wrap items-center justify-between gap-1 text-[11px]">
+                  <span class="text-[#6F5B4B]"><strong class="text-[#2A1E17]">물 요약:</strong> ${waterLabel}</span>
+                  <span class="text-[#7C6859]">${recipe.dripperNote}</span>
+                </div>
+              </div>
+
+              <!-- Recipe Steps -->
+              <div class="mb-4">
+                <div class="flex items-center justify-between mb-2.5">
+                  <h3 class="text-xs font-extrabold uppercase tracking-wide text-[#6F4E37] flex items-center gap-1">
+                    <i data-lucide="droplets" class="w-3.5 h-3.5 text-[#C0743B]"></i>
+                    물 붓는 순서
+                  </h3>
+                  <span class="text-[11px] text-[#8A7565]">${isEasy ? '1바퀴 ≈ 8그람 · 물 타기는 서버 눈금' : '저울(g) 기준'}</span>
+                </div>
+                ${variantToggleHtml}
+                ${stepsHtml}
+              </div>
+
+              <!-- Where to use (Best For) Box -->
+              <div class="mt-auto rounded-xl bg-[#FDF8F1] border border-[#EEDCC8] p-3.5 mb-4">
+                <h3 class="text-xs font-extrabold text-[#9A4E1C] flex items-center gap-1.5 mb-2">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                  어디에 쓰면 좋을까?
+                </h3>
+                <ul class="space-y-1.5 text-xs text-[#4A372B] leading-relaxed">
+                  <li><strong class="text-[#2A1E17]">원두 종류:</strong> ${recipe.bestFor.beans}</li>
+                  <li><strong class="text-[#2A1E17]">추천 상황:</strong> ${recipe.bestFor.situation}</li>
+                  <li class="text-[11px] text-[#6F5B4B] pt-1 border-t border-[#F2E3D2]">
+                    <strong>아이스/꿀팁:</strong> ${recipe.bestFor.tip}
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="grid grid-cols-5 gap-2">
+                <button type="button" data-action="open-timer" data-recipe="${recipe.id}" class="col-span-3 py-2.5 px-3 rounded-xl bg-[#2A1E17] hover:bg-[#3F2E24] text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-colors">
+                  <i data-lucide="timer" class="w-3.5 h-3.5"></i>
+                  따라하기 타이머
+                </button>
+                <a href="${recipe.url}" target="_blank" rel="noopener noreferrer" class="col-span-2 py-2.5 px-2.5 rounded-xl bg-[#F3ECE2] hover:bg-[#E7DCCD] text-[#4A372B] text-xs font-semibold flex items-center justify-center gap-1 transition-colors">
+                  <i data-lucide="youtube" class="w-3.5 h-3.5 text-[#CC0000]"></i>
+                  영상 보기
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    }
+
+    // Audio Chime for Timer
+    function playChime() {
+      if (!state.soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.35);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.35);
+      } catch (e) {
+        // Ignore audio errors when blocked
+      }
+    }
+
+    // Video Modal Logic
+    function openVideoModal(recipeId) {
+      const recipe = RECIPES.find(r => r.id === recipeId);
+      if (!recipe) return;
+      document.getElementById('videoModalTitle').textContent = recipe.name;
+      document.getElementById('videoModalChannel').textContent = `${recipe.channel} · ${recipe.duration}`;
+      document.getElementById('videoExternalLink').href = recipe.url;
+      document.getElementById('videoIframe').src = `https://www.youtube.com/embed/${recipe.videoId}?autoplay=1&rel=0`;
+      const modal = document.getElementById('videoModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeVideoModal() {
+      document.getElementById('videoIframe').src = '';
+      const modal = document.getElementById('videoModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Timer Modal Logic
+    function stopTimerInterval() {
+      if (state.timer.intervalId) {
+        clearInterval(state.timer.intervalId);
+        state.timer.intervalId = null;
+      }
+      state.timer.running = false;
+    }
+
+    function updateTimerUI() {
+      const recipe = RECIPES.find(r => r.id === state.timer.recipeId);
+      if (!recipe) return;
+      const steps = getSteps(recipe);
+      const isEasy = state.mode === 'easy';
+      const elapsed = state.timer.elapsed;
+
+      document.getElementById('timerTitle').textContent = recipe.name;
+      document.getElementById('timerClock').textContent = formatClock(elapsed);
+      document.getElementById('timerDoseBadge').textContent = isEasy
+        ? `원두 ${recipe.doseEasy}`
+        : `원두 ${recipe.doseGram}`;
+
+      let currentIdx = -1;
+      for (let i = 0; i < steps.length; i++) {
+        if (elapsed >= steps[i].sec) {
+          currentIdx = i;
+        }
+      }
+
+      if (currentIdx !== state.timer.lastTriggeredStep && state.timer.running && currentIdx >= 0) {
+        state.timer.lastTriggeredStep = currentIdx;
+        playChime();
+      }
+
+      const nextStep = steps[currentIdx + 1];
+      const currentStep = currentIdx >= 0 ? steps[currentIdx] : null;
+      const pct = Math.min(100, Math.round((elapsed / Math.max(1, recipe.totalSeconds)) * 100));
+      document.getElementById('timerProgress').style.width = `${pct}%`;
+
+      if (!currentStep) {
+        document.getElementById('timerTargetBadge').textContent = '준비 완료';
+        document.getElementById('timerStepLabel').textContent = '시작 전';
+        document.getElementById('timerNextCountdown').textContent = '시작을 눌러주세요';
+        document.getElementById('timerStepAction').textContent = `원두 ${isEasy ? recipe.doseEasy : recipe.doseGram}을 드리퍼에 담고 시작 버튼을 누르세요.`;
+      } else {
+        const amt = isEasy ? currentStep.easy : currentStep.gram;
+        document.getElementById('timerTargetBadge').textContent = amt;
+        document.getElementById('timerStepLabel').textContent = `${formatTime(currentStep.sec)} · ${currentStep.label}`;
+
+        if (elapsed >= recipe.totalSeconds) {
+          document.getElementById('timerNextCountdown').textContent = '추출 완료!';
+          document.getElementById('timerStepAction').textContent = `${amt} — ${currentStep.note}`;
+        } else if (nextStep) {
+          const remain = nextStep.sec - elapsed;
+          document.getElementById('timerNextCountdown').textContent = `다음 단계까지 ${remain}초`;
+          document.getElementById('timerStepAction').textContent = `${amt} 붓기 (${currentStep.note})`;
+        } else {
+          const remainEnd = Math.max(0, recipe.totalSeconds - elapsed);
+          document.getElementById('timerNextCountdown').textContent = `마무리까지 ${remainEnd}초`;
+          document.getElementById('timerStepAction').textContent = `${amt} (${currentStep.note})`;
+        }
+      }
+
+      const listEl = document.getElementById('timerStepList');
+      listEl.innerHTML = steps.map((st, idx) => {
+        const isCurrent = idx === currentIdx;
+        const isDone = idx < currentIdx || elapsed >= recipe.totalSeconds;
+        const amt = isEasy ? st.easy : st.gram;
+        return `
+          <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg border ${isCurrent ? 'bg-[#FDF4EA] border-[#D99B66] font-bold text-[#2A1E17]' : isDone ? 'bg-[#F6F3EE] border-transparent text-[#9A8B7E] line-through' : 'bg-white border-[#EFE8DD] text-[#5C4738]'}">
+            <span class="shrink-0">${formatTime(st.sec)} · ${st.label}</span>
+            <span class="text-right">${amt}</span>
+          </div>
+        `;
+      }).join('');
+
+      const startBtn = document.getElementById('timerStartPauseBtn');
+      if (state.timer.running) {
+        startBtn.innerHTML = '<i data-lucide="pause" class="w-4 h-4"></i><span>일시정지</span>';
+      } else if (elapsed > 0) {
+        startBtn.innerHTML = '<i data-lucide="play" class="w-4 h-4"></i><span>계속하기</span>';
+      } else {
+        startBtn.innerHTML = '<i data-lucide="play" class="w-4 h-4"></i><span>시작</span>';
+      }
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function openTimerModal(recipeId) {
+      stopTimerInterval();
+      state.timer.recipeId = recipeId;
+      state.timer.elapsed = 0;
+      state.timer.lastTriggeredStep = -1;
+      updateTimerUI();
+      const modal = document.getElementById('timerModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeTimerModal() {
+      stopTimerInterval();
+      const modal = document.getElementById('timerModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function toggleTimer() {
+      const recipe = RECIPES.find(r => r.id === state.timer.recipeId);
+      if (!recipe) return;
+      if (state.timer.running) {
+        stopTimerInterval();
+        updateTimerUI();
+      } else {
+        state.timer.running = true;
+        if (state.timer.elapsed === 0) {
+          state.timer.lastTriggeredStep = 0;
+          playChime();
+        }
+        updateTimerUI();
+        state.timer.intervalId = setInterval(() => {
+          state.timer.elapsed += 1;
+          updateTimerUI();
+          if (state.timer.elapsed >= recipe.totalSeconds) {
+            playChime();
+            stopTimerInterval();
+            updateTimerUI();
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      stopTimerInterval();
+      state.timer.elapsed = 0;
+      state.timer.lastTriggeredStep = -1;
+      updateTimerUI();
+    }
+
+    // Event Listeners
+    document.addEventListener('DOMContentLoaded', () => {
+      renderRecipes();
+
+      // Easy vs Gram mode switcher
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.mode = btn.dataset.mode;
+          document.querySelectorAll('.mode-btn').forEach(b => {
+            const active = b.dataset.mode === state.mode;
+            b.className = active
+              ? 'mode-btn px-2.5 py-1 text-xs font-semibold rounded-md transition-colors bg-[#2A1E17] text-white shadow-sm'
+              : 'mode-btn px-2.5 py-1 text-xs font-semibold rounded-md transition-colors text-[#6F5B4B] hover:text-[#2A1E17]';
+          });
+          document.getElementById('modeNotice').innerHTML = state.mode === 'easy'
+            ? '<i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#C0743B]"></i><span>현재 보기: <strong class="text-[#2A1E17]">저울 없이 바퀴 수(1바퀴≈8g)·스푼 기준</strong></span>'
+            : '<i data-lucide="scale" class="w-3.5 h-3.5 text-[#C0743B]"></i><span>현재 보기: <strong class="text-[#2A1E17]">저울(g) 기준</strong></span>';
+          renderRecipes();
+        });
+      });
+
+      // Gear Guide collapse toggle
+      document.getElementById('toggleGearGuideBtn').addEventListener('click', () => {
+        state.gearGuideOpen = !state.gearGuideOpen;
+        const body = document.getElementById('gearGuideBody');
+        const chevron = document.getElementById('gearGuideChevron');
+        if (state.gearGuideOpen) {
+          body.classList.remove('hidden');
+          chevron.style.transform = 'rotate(0deg)';
+        } else {
+          body.classList.add('hidden');
+          chevron.style.transform = 'rotate(180deg)';
+        }
+      });
+
+      // Filter chips
+      document.getElementById('filterBar').addEventListener('click', (e) => {
+        const chip = e.target.closest('.filter-chip');
+        if (!chip) return;
+        state.activeFilter = chip.dataset.filter;
+        document.querySelectorAll('.filter-chip').forEach(c => {
+          const active = c.dataset.filter === state.activeFilter;
+          c.className = active
+            ? 'filter-chip px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-[#2A1E17] text-white shadow-sm'
+            : 'filter-chip px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-white text-[#5C4738] border border-[#E2D6C6] hover:bg-[#F3ECE2]';
+        });
+        renderRecipes();
+      });
+
+      // Scroll to compare table
+      document.getElementById('openCompareBtn').addEventListener('click', () => {
+        const section = document.getElementById('compareSection');
+        if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      // Delegated clicks on Recipe Grid
+      document.getElementById('recipeGrid').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const action = btn.dataset.action;
+        const recipeId = btn.dataset.recipe;
+
+        if (action === 'open-video') {
+          openVideoModal(recipeId);
+        } else if (action === 'open-timer') {
+          openTimerModal(recipeId);
+        } else if (action === 'select-variant') {
+          state.selectedVariants[recipeId] = btn.dataset.variant;
+          renderRecipes();
+        }
+      });
+
+      // Video Modal events
+      document.getElementById('closeVideoModal').addEventListener('click', closeVideoModal);
+      document.getElementById('videoModal').addEventListener('click', (e) => {
+        if (e.target.id === 'videoModal') closeVideoModal();
+      });
+
+      // Timer Modal events
+      document.getElementById('closeTimerModal').addEventListener('click', closeTimerModal);
+      document.getElementById('timerModal').addEventListener('click', (e) => {
+        if (e.target.id === 'timerModal') closeTimerModal();
+      });
+      document.getElementById('timerStartPauseBtn').addEventListener('click', toggleTimer);
+      document.getElementById('timerResetBtn').addEventListener('click', resetTimer);
+      document.getElementById('toggleSoundBtn').addEventListener('click', () => {
+        state.soundEnabled = !state.soundEnabled;
+        const icon = document.getElementById('soundIcon');
+        icon.setAttribute('data-lucide', state.soundEnabled ? 'volume-2' : 'volume-x');
+        if (window.lucide) window.lucide.createIcons();
+      });
+
+      // Escape key closes modals
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeVideoModal();
+          closeTimerModal();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
