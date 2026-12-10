@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KCOC 탕비실 커피북</title>
+  <title>탕비실 커피북</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <style>
@@ -57,9 +57,10 @@
       <!-- Top Row: KCOC Logo + Short Title + Easy/Gram Toggle -->
       <div class="h-14 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0">
-          <img src="data:image/png;base64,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" alt="KCOC 로고" class="h-6 sm:h-7 w-auto shrink-0 object-contain" />
-          <div class="h-4 w-px bg-[#DFD4C5] shrink-0"></div>
-          <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-[#2A1E17] truncate">
+          <span class="w-7 h-7 rounded-lg bg-[#2A1E17] text-[#F5D0A9] flex items-center justify-center shrink-0">
+            <i data-lucide="coffee" class="w-4 h-4"></i>
+          </span>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-[#2A1E17] truncate">
             탕비실 커피북
           </h1>
         </div>
@@ -75,17 +76,17 @@
       </div>
 
       <!-- Bottom Row: 4 Clean Navigation Tabs -->
-      <nav id="mainTabBar" class="grid grid-cols-4 gap-1 pb-2" aria-label="메인 메뉴">
-        <button type="button" data-tab="recipes" class="main-tab py-2 px-1 rounded-xl text-[11px] sm:text-xs font-extrabold transition-all bg-[#2A1E17] text-white shadow-xs">
+      <nav id="mainTabBar" class="grid grid-cols-4 gap-1.5 pb-2.5" aria-label="메인 메뉴">
+        <button type="button" data-tab="recipes" class="main-tab py-2.5 px-1.5 rounded-xl text-[13px] sm:text-sm font-extrabold transition-all bg-[#2A1E17] text-white shadow-sm cursor-pointer">
           레시피
         </button>
-        <button type="button" data-tab="curation" class="main-tab py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold transition-all bg-white text-[#6F5B4B] border border-[#E6DACB] hover:bg-[#F3ECE2]">
+        <button type="button" data-tab="curation" class="main-tab py-2.5 px-1.5 rounded-xl text-[13px] sm:text-sm font-bold transition-all bg-white text-[#5C4738] border border-[#DFD1C0] hover:bg-[#F3ECE2] hover:border-[#C0743B]/60 hover:text-[#2A1E17] shadow-2xs cursor-pointer">
           큐레이션
         </button>
-        <button type="button" data-tab="roasteries" class="main-tab py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold transition-all bg-white text-[#6F5B4B] border border-[#E6DACB] hover:bg-[#F3ECE2]">
+        <button type="button" data-tab="roasteries" class="main-tab py-2.5 px-1.5 rounded-xl text-[13px] sm:text-sm font-bold transition-all bg-white text-[#5C4738] border border-[#DFD1C0] hover:bg-[#F3ECE2] hover:border-[#C0743B]/60 hover:text-[#2A1E17] shadow-2xs cursor-pointer">
           원두가게(카페)
         </button>
-        <button type="button" data-tab="gear" class="main-tab py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold transition-all bg-white text-[#6F5B4B] border border-[#E6DACB] hover:bg-[#F3ECE2]">
+        <button type="button" data-tab="gear" class="main-tab py-2.5 px-1.5 rounded-xl text-[13px] sm:text-sm font-bold transition-all bg-white text-[#5C4738] border border-[#DFD1C0] hover:bg-[#F3ECE2] hover:border-[#C0743B]/60 hover:text-[#2A1E17] shadow-2xs cursor-pointer">
           장비 추천
         </button>
       </nav>
@@ -391,7 +392,7 @@
   </main>
 
   <footer class="mt-8 border-t border-[#EAE2D7] bg-[#F5EFE6]/60 py-5 px-4 text-center text-xs text-[#7C6859] space-y-2">
-    <p>KCOC 탕비실 커피북 · 썸네일을 누르면 원본 유튜브 영상을 바로 볼 수 있습니다.</p>
+    <p>탕비실 커피북 · 썸네일을 누르면 원본 유튜브 영상을 바로 볼 수 있습니다.</p>
     <div class="flex flex-wrap items-center justify-center gap-2">
       <button id="creatorCreditBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 hover:bg-white border border-[#E2D6C6] text-[11px] font-bold text-[#5C4738] transition-colors shadow-2xs">
         <span>Made with ☕ by Angozo</span>
@@ -927,8 +928,8 @@
       document.querySelectorAll('.main-tab').forEach(btn => {
         const active = btn.dataset.tab === tabId;
         btn.className = active
-          ? 'main-tab py-2 px-1 rounded-xl text-[11px] sm:text-xs font-extrabold transition-all bg-[#2A1E17] text-white shadow-xs'
-          : 'main-tab py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold transition-all bg-white text-[#6F5B4B] border border-[#E6DACB] hover:bg-[#F3ECE2]';
+          ? 'main-tab py-2.5 px-1.5 rounded-xl text-[13px] sm:text-sm font-extrabold transition-all bg-[#2A1E17] text-white shadow-sm cursor-pointer'
+          : 'main-tab py-2.5 px-1.5 rounded-xl text-[13px] sm:text-sm font-bold transition-all bg-white text-[#5C4738] border border-[#DFD1C0] hover:bg-[#F3ECE2] hover:border-[#C0743B]/60 hover:text-[#2A1E17] shadow-2xs cursor-pointer';
       });
 
       const doseWrap = document.getElementById('doseToggleWrap');
@@ -1006,25 +1007,6 @@
 
         return `
           <article class="bg-white rounded-2xl border border-[#EAE2D7] shadow-xs overflow-hidden flex flex-col">
-            <button type="button" data-action="open-video" data-recipe="${recipe.id}" class="group relative w-full thumb-ratio bg-gradient-to-br from-[#3A281E] via-[#2A1E17] to-[#1A120D] overflow-hidden text-left block">
-              <img
-                src="https://i.ytimg.com/vi/${recipe.videoId}/maxresdefault.jpg"
-                onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://i.ytimg.com/vi/${recipe.videoId}/hqdefault.jpg';}else{this.style.display='none';}"
-                alt="${recipe.name} 썸네일"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
-              <div class="absolute inset-0 flex items-center justify-center">
-                <div class="w-12 h-12 rounded-full bg-black/65 group-hover:bg-[#CC0000] text-white flex items-center justify-center transition-all shadow-lg">
-                  <i data-lucide="play" class="w-5 h-5 fill-current ml-0.5"></i>
-                </div>
-              </div>
-              <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2 text-white">
-                <span class="text-[11px] font-medium bg-black/55 px-2 py-0.5 rounded-md truncate">${recipe.channel}</span>
-                <span class="text-[11px] font-semibold bg-black/75 px-2 py-0.5 rounded-md tabular-nums shrink-0">${recipe.duration}</span>
-              </div>
-            </button>
-
             <div class="p-4 sm:p-5 flex-1 flex flex-col">
               <div class="flex flex-wrap gap-1.5 mb-2">
                 ${recipe.badges.map(b => `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold border ${getBadgeStyle(b.tone)}">${b.text}</span>`).join('')}
@@ -1044,6 +1026,18 @@
                 <div class="col-span-2 pt-1.5 border-t border-[#EAE2D7] text-[11px] text-[#6F5B4B]">
                   <strong class="text-[#2A1E17]">물 요약:</strong> ${waterLabel}
                 </div>
+              </div>
+
+              <div class="rounded-xl bg-[#FDF8F1] border border-[#EEDCC8] p-3.5 mb-4">
+                <h3 class="text-xs font-extrabold text-[#9A4E1C] flex items-center gap-1.5 mb-1.5">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                  어디에 쓰면 좋을까?
+                </h3>
+                <ul class="space-y-1.5 text-xs text-[#4A372B] leading-relaxed">
+                  <li><strong class="text-[#2A1E17]">원두 종류:</strong> ${recipe.bestFor.beans}</li>
+                  <li><strong class="text-[#2A1E17]">추천 상황:</strong> ${recipe.bestFor.situation}</li>
+                  <li class="text-[11px] text-[#6F5B4B] pt-1 border-t border-[#F2E3D2]"><strong>아이스/꿀팁:</strong> ${recipe.bestFor.tip}</li>
+                </ul>
               </div>
 
               <div class="mb-4">
@@ -1070,27 +1064,36 @@
                 </div>
               </div>
 
-              <div class="mt-auto rounded-xl bg-[#FDF8F1] border border-[#EEDCC8] p-3.5 mb-4">
-                <h3 class="text-xs font-extrabold text-[#9A4E1C] flex items-center gap-1.5 mb-1.5">
-                  <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                  어디에 쓰면 좋을까?
-                </h3>
-                <ul class="space-y-1.5 text-xs text-[#4A372B] leading-relaxed">
-                  <li><strong class="text-[#2A1E17]">원두 종류:</strong> ${recipe.bestFor.beans}</li>
-                  <li><strong class="text-[#2A1E17]">추천 상황:</strong> ${recipe.bestFor.situation}</li>
-                  <li class="text-[11px] text-[#6F5B4B] pt-1 border-t border-[#F2E3D2]"><strong>아이스/꿀팁:</strong> ${recipe.bestFor.tip}</li>
-                </ul>
-              </div>
-
-              <div class="grid grid-cols-5 gap-2">
-                <button type="button" data-action="open-timer" data-recipe="${recipe.id}" class="col-span-3 py-2.5 px-3 rounded-xl bg-[#2A1E17] hover:bg-[#3F2E24] text-white text-xs font-bold flex items-center justify-center gap-1.5">
-                  <i data-lucide="timer" class="w-3.5 h-3.5"></i>
-                  따라하기 타이머
+              <div class="mt-auto space-y-2.5">
+                <button type="button" data-action="open-video" data-recipe="${recipe.id}" class="group relative w-full thumb-ratio rounded-xl bg-gradient-to-br from-[#3A281E] via-[#2A1E17] to-[#1A120D] overflow-hidden text-left block border border-[#EAE2D7]">
+                  <img
+                    src="https://i.ytimg.com/vi/${recipe.videoId}/maxresdefault.jpg"
+                    onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://i.ytimg.com/vi/${recipe.videoId}/hqdefault.jpg';}else{this.style.display='none';}"
+                    alt="${recipe.name} 썸네일"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
+                  <div class="absolute inset-0 flex items-center justify-center">
+                    <div class="w-11 h-11 rounded-full bg-black/65 group-hover:bg-[#CC0000] text-white flex items-center justify-center transition-all shadow-lg">
+                      <i data-lucide="play" class="w-4 h-4 fill-current ml-0.5"></i>
+                    </div>
+                  </div>
+                  <div class="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between gap-2 text-white">
+                    <span class="text-[11px] font-medium bg-black/55 px-2 py-0.5 rounded-md truncate">${recipe.channel}</span>
+                    <span class="text-[11px] font-semibold bg-black/75 px-2 py-0.5 rounded-md tabular-nums shrink-0">${recipe.duration}</span>
+                  </div>
                 </button>
-                <a href="${recipe.url}" target="_blank" rel="noopener noreferrer" class="col-span-2 py-2.5 px-2.5 rounded-xl bg-[#F3ECE2] hover:bg-[#E7DCCD] text-[#4A372B] text-xs font-semibold flex items-center justify-center gap-1">
-                  <i data-lucide="youtube" class="w-3.5 h-3.5 text-[#CC0000]"></i>
-                  영상 보기
-                </a>
+
+                <div class="grid grid-cols-5 gap-2">
+                  <button type="button" data-action="open-timer" data-recipe="${recipe.id}" class="col-span-3 py-2.5 px-3 rounded-xl bg-[#2A1E17] hover:bg-[#3F2E24] text-white text-xs font-bold flex items-center justify-center gap-1.5">
+                    <i data-lucide="timer" class="w-3.5 h-3.5"></i>
+                    따라하기 타이머
+                  </button>
+                  <a href="${recipe.url}" target="_blank" rel="noopener noreferrer" class="col-span-2 py-2.5 px-2.5 rounded-xl bg-[#F3ECE2] hover:bg-[#E7DCCD] text-[#4A372B] text-xs font-semibold flex items-center justify-center gap-1">
+                    <i data-lucide="youtube" class="w-3.5 h-3.5 text-[#CC0000]"></i>
+                    영상 보기
+                  </a>
+                </div>
               </div>
             </div>
           </article>
